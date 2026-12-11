@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "resource_type": {
+      "id": "publication-preprint"
+    },
+    "title": "Hamilton decompositions of eight-regular abelian Cayley graphs",
+    "publication_date": "2026-12-12",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0009-2486-2485"
+            }
+          ]
+        },
+        "affiliations": []
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Peiwei",
+          "family_name": "Wu",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0008-3096-1669"
+            }
+          ]
+        },
+        "affiliations": []
+      }
+    ],
+    "publisher": "Zenodo",
+    "version": "1.0.0",
+    "description": "<p>We study Alspach's 1984 conjecture (Research Problem 59) for connected simple eight-regular Cayley graphs Cay(A, S) on finite abelian groups A, proving that the edge set decomposes into four edge-disjoint Hamilton cycles across four broad, unconditional structural families and establishing sharp obstructions delimiting the remaining open regime.</p><p>First, we settle every involution-containing presentation (|S ∩ A[2]| ∈ {2, 4, 6, 8}) across all finite abelian groups, using binary relation-code classification and direct-sum product reductions for eight involutions, transverse mirror extension for six involutions, a translation-invariant Gray-code three-arm cut-and-cap reduction for four involutions, and a double cut-and-cap reduction, complete collision classification (including an explicit three-layer and Euclidean two-layer closure of the unbounded two-column doubled-cycle collision), and bounded-fibre reduction for two involutions. Second, independently of the even-order simple six-regular theorem, we settle every odd-order connected simple eight-regular abelian Cayley graph and every even-order graph with four ordinary directions of odd index, combining a width-independent rotation-bundle theorem, a three-run spanning-path lifting theorem, and complete marked base decompositions across all odd composite base orders below 77. Third, we decompose every eight-regular unit stack over C_h at arbitrary even or odd period m ≥ 2—via seven-position alternating matching paths for h ≤ 18, a two-factor seam-step theorem, clean-seam two-layer induction, and a geometric arc-parity and crossing-leaf existence proof for h ≥ 19—yielding Hamilton decompositions of every connected simple eight-regular circulant graph containing a generating jump at every order n ≥ 9. Fourth, for even-order involution-free presentations we establish unrestricted even-width rotation-bundle closures at widths 4, 6, 8 (N ≥ 13) and w ≥ 28 (N ≥ 199), mixed-parity spanning-run lifts, an index-two subgroup join theorem, closure of all two-mutual-pair circulants and ranks 1, 3, 4, classification of all 13 rooted quotient types with infinite prime-lift families, an exact odd-quotient voltage criterion, and rectangular doubled-involution re-rooting closing C_8 ⊕ C_p^2 for every odd prime p.</p><p>We also prove sharp negative and obstruction theorems: a 30-vertex simple two-layer quartic counterexample refuting the unrestricted arbitrary-matching ring conjecture, a counterexample family (h = 2k + 1 ≥ 19) to the universal two-edge-path interlacement rule for unit stacks, exhaustive nonexistence of width-independent three-odd-run markings for 20 small positive sextic quotients (including K_{6,6}), and an infinite family of order 4wM (w = 2^k ≥ 8, odd M ≥ 3) in which every cyclic root produces a loop or a non-decomposable sextic quotient. The remaining open regime consists strictly of even-order involution-free presentations with at least one even direction index and no generating jump outside the closed families above.</p>",
+    "rights": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ],
+    "subjects": [
+      {
+        "subject": "Alspach's conjecture"
+      },
+      {
+        "subject": "Hamilton decompositions"
+      },
+      {
+        "subject": "Abelian Cayley graphs"
+      },
+      {
+        "subject": "Eight-regular graphs"
+      },
+      {
+        "subject": "Circulant graphs"
+      },
+      {
+        "subject": "Graph factorizations"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/zxcipo753/alspach-conjecture-eight-regular-abelian-cayley-graphs/releases/tag/v1.0.0",
+        "scheme": "url",
+        "relation_type": {
+          "id": "issupplementto"
+        }
+      }
+    ]
+  },
+  "files": {
+    "enabled": true,
+    "default_preview": "alspach_eight_regular_abelian_cayley.pdf"
+  }
+}

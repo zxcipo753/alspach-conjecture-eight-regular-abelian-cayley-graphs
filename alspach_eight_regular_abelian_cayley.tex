@@ -1,0 +1,777 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=0.95in,right=0.95in,top=0.9in,bottom=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,xcolor,placeins}
+\usepackage[tableposition=top]{caption}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Hamilton decompositions of eight-regular abelian Cayley graphs},pdfauthor={Qian Peng and Peiwei Wu}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\cyc}[1]{\langle #1\rangle}
+\raggedbottom
+\emergencystretch=1.8em
+\widowpenalty=10000
+\clubpenalty=10000
+\title{Hamilton decompositions of eight-regular\\abelian Cayley graphs}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \qquad Peiwei Wu}
+\date{December 12, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that a connected simple eight-regular Cayley graph on a finite abelian group has a decomposition into four Hamilton cycles if its connection set contains an involution or if the group has odd order. For even-order groups the second conclusion extends to four ordinary directions of odd index. We also decompose every eight-regular circulant with a generating jump. The involution and generating-jump results use the companion theorem on simple sextics of even order. The odd-index result uses the classical odd-order sextic theorem and an internal treatment of repeated pairs. The proofs retain edge multiplicities under projection. Cuts in quotient Hamilton cycles reduce the involution cases to bounded fibres, while marked paths in odd-order sextic quotients give lifts at every fibre width. For rotation bundles with three independently ordered exterior cycles, we obtain additional even-width results and give obstructions to several lifting criteria. The general even-order case with four ordinary nongenerating directions remains open.
+\end{abstract}
+
+\section{Introduction}
+Alspach's Research Problem~59 asks whether every connected Cayley graph of even valency on a finite abelian group has a Hamilton decomposition~\cite{Alspach84}. At valency eight, deleting a generating direction gives one Hamilton cycle immediately. The remaining edges, however, may span several components. Quotienting by a direction presents a different difficulty. Distinct edges can project to the same pair of vertices, and even a Hamilton-decomposable quotient can have several disconnected lifts of each of its Hamilton cycles. The three situations below require different ways of joining these lifts.
+
+Write $C_n=\Z/n\Z$ and $A[2]=\{x:2x=0\}$. Throughout $A$ is finite abelian, $0\notin S=-S$, $\cyc S=A$, and $|S|=8$. Put $e=|S\cap A[2]|$. An \emph{ordinary direction} is an inverse pair $\{\pm s\}$ with $2s\ne0$. Its index is $[A:\cyc s]$. A Hamilton decomposition partitions the physical edges into spanning cycles.
+
+\begin{mainthm}[Involutions]\label{mainA}
+If $e>0$, then $\Cay(A,S)$ has four edge-disjoint Hamilton cycles. For this conclusion we use the even-order case of Peng and Wu's 2026 theorem on connected simple sextics~\cite{PW} for the distinct-pair quotient at $e=2$ and for sextic Cartesian factors, in particular the $C_4\square F$ coloop products at $e=8$.
+\end{mainthm}
+\begin{mainthm}[Odd direction indices]\label{mainB}
+Every connected simple eight-regular abelian Cayley graph of odd order has a Hamilton decomposition. The same holds at either parity of $|A|$ if $S=\{\pm s_1,\ldots,\pm s_4\}$ and all four indices $[A:\cyc{s_i}]$ are odd.
+\end{mainthm}
+Theorem~\ref{mainB} is independent of~\cite{PW}. Its simple odd-order sextic quotients use the 2009 theorem of Westlund, Liu and Kreher~\cite{WLK09}, and Section~\ref{sec:collision} proves the repeated-pair cases. For a comparable triple minimum the cyclic fibre has three natural generating tours. A unique singleton minimum of prime index gives two connected quartics~\cite{BFM89}. Section~\ref{sec:odd} gives the reductions.
+
+A \emph{unit stack} has $m\ge2$ layers, each a copy of the same connected simple sextic circulant on $C_h$. Consecutive layers have identity matchings. The matching from the last layer to the first adds a generator of $C_h$, normalized to $1$. At $m=2$ there are two different interfaces.
+\begin{mainthm}[Unit stacks and circulants]\label{mainC}
+Every unit stack has a Hamilton decomposition. Consequently so does every connected simple eight-regular circulant with a generating jump, at every order $n\ge9$. For a general simple even-order sextic circulant we use~\cite{PW}, both as the fibre input and when removing the generating cycle leaves a connected sextic (index $m=1$).
+\end{mainthm}
+For the next statement put a cycle of length $w$ over each of $N$ vertices, and choose three labelled Hamilton cycles on those vertices. Lift each edge occurrence to a matching by its own cyclic shift of the $w$ positions. Denote the assertion of Hamilton decomposability for such data by $D(4,w,N)$. For an oriented base cycle with shift sum $\mu$, let $t=\gcd(w,\mu)$ be its number of lifted components. For a Cayley presentation on four ordinary directions let $s\to u$ mean $s\ne u$ as directions and $2u\in\cyc s$.
+\begin{mainthm}[Even widths and subgroup structure]\label{mainD}
+The following conclusions hold.
+\begin{enumerate}
+\item All rotations and base orders are allowed in $D(4,w,N)$ for $w=4,6,8$ and $N\ge13$, and for even $w\ge28$ and $N\ge199$. For coincident undirected base orders every even $w\ge4$ works at odd $N\ge9$ and even $N\ge10$.
+\item Among presentations with two distinct mutual pairs as sinks, every circulant, every presentation of binary rank one, three or four, and every presentation with two strictly nested pairs decomposes. At rank two the surviving binary patterns, up to a basis change, are $(u,0)\mid(v,v)$ and $(u+v,0)\mid(u,v)$.
+\item A root reaching all four directions has thirteen possible marked quotients of nontrivial order. Each supports an infinite family of decomposable lifts. For two singleton sources and a mutual sink there is an exact odd-order quotient test for the two assigned voltages. Re-rooting at the smaller direction of a nested sink gives an additional rectangular family, including the presentations on $C_8\oplus C_p^2$ of Section~\ref{sec:shapes}.
+\end{enumerate}
+\end{mainthm}
+Parts of Theorem~\ref{mainD} concern particular markings or lifts. The four structural obstacles left by the results are described in Section~\ref{sec:limits}. Any presentation still at issue has even order, $e=0$, at least one even direction index and no generating jump.
+
+\paragraph{Earlier work.}
+Bermond, Favaron and Mah\'eo~\cite{BFM89} decomposed connected simple quartics on two ordinary directions. Their Remark~2 at the end of Section~3 gives the criterion for one doubled involution and an ordinary direction, recalled in Proposition~\ref{prop:quartic}. The full simple quartic theorem appears in Fan, Lick and Liu~\cite[Theorem~3.6]{FLL96} and Alspach, Bryant and Dyer~\cite[Theorem~1.3]{ABD12}. In particular, if an octic circulant has two generating jumps, put one in each pair with one of the remaining jumps. Both quartics are connected and decompose by~\cite{BFM89}.
+
+For Liu's results, let $T$ generate $A$, with one representative per inverse pair, so the connection set is $T\cup(-T)$. Liu~\cite[Theorem~2.7]{Liu94} proved decomposability at even valency when $\gcd(\ord(s),\ord(u))=1$ for all distinct $s,u\in T$. For a minimal triple he also treated the even-valent case with two involutions or a generator of prime order~\cite[Theorem~2.8]{Liu94}, and every odd-order case~\cite[Theorem~3.15]{Liu94}. Here minimality means $s\notin\cyc{T\setminus\{s\}}$ for every $s\in T$. At odd order Liu~\cite[Theorem~1]{Liu96} proved the result for minimal $T$ of arbitrary size. Theorem~\ref{mainB} includes redundant sets of four marks. At even order $|A|\ge4$, Liu~\cite[Theorem~1.3]{Liu03} proved the result for strongly minimal $T$, meaning $2s\notin\cyc{T\setminus\{s\}}$ for every $s\in T$. Equivalently, each $s$ has order greater than two modulo the subgroup generated by the other marks. Liu's odd-index corollary at even order~\cite[Theorem~1.4]{Liu03} still requires minimality of $T$.
+
+Dean~\cite{Dean06} treated sextic circulants with a generating jump. His subsequent paper~\cite{Dean07} covers all connected sextic circulants of odd order. Westlund, Liu and Kreher~\cite{WLK09} proved the odd-order theorem for all connected simple sextic abelian Cayley graphs. Westlund's dissertation~\cite[Chapters~4--5]{Westlund10} analyzes even-order sextics by their cyclic subgroups and quartic quotients. His index-two theorem~\cite{Westlund12} for three ordinary directions $a,b,c$ requires $[A:\cyc c]=2$ and $\cyc{a,b}=A$. His later theorem~\cite{Westlund14} for involution-free sextics of even order requires a direction $s$ with $d_s=[A:\cyc s]\ge4$ and $2u\notin\cyc s$ for both other directions $u$. Thus both projected marks have order greater than two.
+
+The Cartesian product of two cycles goes back to Kotzig~\cite{Kotzig}. For products of Hamilton-decomposable graphs see Bermond~\cite{Bermond78}, Aubert and Schneider~\cite{AS82}, Alspach, Bermond and Sotteau~\cite{ABS90}, and Stong~\cite{Stong91}. For Hamilton-decomposable factors of valencies $2r,2s$, $1\le r\le s$, Stong's product theorem applies if $s\le3r$ or $r\ge3$. Two further sufficient conditions are even order of the $2r$-valent factor and order at least $6\lceil s/r\rceil-3$ for the $2s$-valent factor. Ordinary $4+4$ and $2+6$ products, including the eight-cube, satisfy the first inequality with $(r,s)=(2,2)$ and $(1,3)$ respectively. The pseudo-Cartesian product of Fan, Lick and Liu~\cite[Definition~2.2 and Theorem~2.15]{FLL96} permits a rotation of a fibre cycle at the seam. Their $D_k$-graphs and the switching trees of Alspach, Caliskan and Kreher~\cite{ACK13} provide the context for our rotations. A translation on an abelian fibre need not preserve an individual Hamilton cycle of that fibre.
+
+Li, Wang and Sun~\cite{LWS} treated abelian Cayley graphs at orders $p^2,pq$ for odd primes. Paley graphs have Hamilton decompositions~\cite{ABD12}. Alspach, Bryant and Kreher~\cite{ABK14} proved the prime-squared vertex-transitive theorem. For odd-characteristic elementary abelian groups at valency eight, rank one is immediate, rank two is covered by the prime-squared result, and rank four by minimality~\cite{Liu96}. At rank three, take a basis $B$ among the four marks. Alspach, Caliskan and Kreher~\cite[Theorem~4.5]{ACK13} allow any nonzero fourth vector outside $B\cup(-B)$, including a multiple of a basis vector distinct from that vector and its negative. Kreher and Westlund~\cite{KW} studied isomorphic factorizations of eight-regular circulants, where factors need not be Hamilton cycles. Bryant and Dean~\cite{BD} constructed vertex-transitive examples without Hamilton decompositions, including nonabelian Cayley graphs. Alspach's separate prescribed-cycle-length problem for complete graphs~\cite{Alspach81} was solved by Bryant, Horsley and Pettersson~\cite{BHP14}.
+
+\section{Labelled quotients, cuts and three parallel paths}\label{sec:tools}
+Let $H$ be generated by the directions retained in a fibre, and suppose the exterior directions lie outside $H$. On $Q=A/H$ use one edge for each $H$-orbit of exterior undirected edges. Such an orbit acts as a perfect matching between the two cosets because a translation in $H$ fixing an edge cannot exchange its ends. Thus an ordinary direction projecting to an involution gives two matching occurrences, whereas an actual involution supplies one. A cycle on a two-point quotient uses two distinct occurrences. With representatives $z_v$ an oriented matching has voltage $z_u+s-z_v$ on $uv$, and reversal negates it. Traversing a base Hamilton cycle once translates by the sum of its voltages. For a cyclic fibre of order $w$ its lift consequently has $\gcd(w,\mu)$ components. Changes of origins make shifts on any chosen forest zero. If the fibre order is cyclic and the matchings are rotations in that order, a single exterior Hamilton cycle and the height edges make a quartic ring. After straightening its open path this ring has generators $x,y$ with $wx=0,\,Ny=\mu x$. The simple quartic theorem applies whenever the ring is simple. For $N\ge3,w\ge3$ it always is. Two disjoint generating quartic parts of a simple octic presentation can likewise be decomposed separately. For circulants this is the criterion of Alspach, Dyer and Kreher~\cite[Corollary~4.4]{ADK}.
+
+\begin{lemma}[Three strands]\label{lem:strip}
+Let three disjoint directed paths $A,B,C$ run in parallel for an even number $d\ge2$ of steps. At consecutive steps cap alternately $A,B$ and $B,C$ at both ends of the step, leaving the third strand straight. If the three paths lie on one circuit, one of the two initial choices preserves it. If they lie on three separate circuits, either choice joins the three.
+\end{lemma}
+\begin{proof}
+Write subscripts $0,1$ for the ends. The resulting boundary pairs are respectively
+\[
+ A_0B_0,\ B_1C_1,\ C_0A_1
+ \qquad\hbox{or}\qquad
+ B_0C_0,\ A_1B_1,\ A_0C_1.
+\]
+Indeed successive caps share one strand, which extends the unique through path and creates no internal circuit. Two perfect matchings on six ends make one cycle exactly when they have no common pair. An outside matching initially making one circuit cannot contain a through pair. A shared pair from each displayed matching would have to be disjoint, using both ends of two names and forcing the through pair on the third. If all three strands return separately, their through matching shares no displayed pair. We shall also use the local identity in which a cap on $p,p+1$ is followed on the next two interfaces by caps starting at $p-1,p$. The first and last caps then have their original boundary pairing and the third strand goes through. Tracing the same three names proves the identity with any number of intervening straight interfaces.
+\end{proof}
+A \emph{switch} on a square exchanges the two opposite edges of each of its colours. It joins two circuits whenever their cut edges lie on different circuits. On a single circuit it preserves connectivity if the two strands capped at their starts and ends were codirected. These assertions follow by reconnecting the two paths left by the cuts.
+
+\begin{lemma}[Capping and insertion]\label{lem:insert}
+The following operations preserve the asserted Hamilton factors.
+\begin{enumerate}
+\item Cut a base Hamilton cycle at an edge from $U$ to $V$. Let its remaining $U$--$V$ path have transport $s$. If $M_1,M_2$ are matchings whose union is a spanning cycle of the fibre, attach $M_1$ at $U$ and $M_2+s$ at $V$. This extracts a Hamilton cycle.
+\item In a coloured stack or arm call a layer \emph{transverse} if each component of every colour within it has one incoming and one outgoing stub, including an isolated vertex with two stubs. A transverse layer can be replaced by any odd number of copies, retaining the end matchings and transversality.
+\item In a residual graph with a cyclic fibre whose edges have multiplicity $k-1$, suppose an interface has all $k$ colours in a Hamilton decomposition. Two new layers with the same fibre can be inserted there, preserving the old translation and all $k$ colours on the exit interface.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Contract the cut-open lifts to strands labelled by their initial point. The two caps in these labels are $M_1,M_2$. Their union traverses every strand once. For the second assertion replace a transverse layer by forward, reversed and forward copies. In every colour the port bijection is $F F^{-1}F=F$, and the paths use every new vertex in that colour.
+
+For the last assertion take the nonempty set $T$ of start positions of a given colour. From $a\in T$ follow the first new cycle forward to the predecessor $b$ of the next point of $T$, cross to the second cycle at $b$, return to $a$, and exit by the old translation. These intervals partition both new cycles in that colour. At the edge entering $z$ every colour except the one at old position $z$ needs a copy. The middle matching at $z$ takes the old colour at $z+1$. Thus every occurrence is used and each rerouted old edge retains its endpoints. On an arm with no internal chord end each colour can miss at most one interface, since two missed interfaces separate the nonempty segment between them from the rest. This last observation also holds on a ring of layers.
+\end{proof}
+
+\begin{proposition}[Quartic quotient classification]\label{prop:quartic}
+A connected loopless quartic abelian Cayley multigraph on at least two vertices has a Hamilton decomposition with precisely the following exceptions up to marking.
+\begin{enumerate}
+\item $C_2\oplus C_m$ with $x,x,b,-b$ in the two summands, $|b|=m\ge3$ odd.
+\item $C_{2m}=\cyc b$ with $x,x,b,-b$, $x=mb$, $m\ge4$ even.
+\item $C_2^2$ with $x,x,x,y$, $y\ne x$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Four distinct incidences give the simple theorem. Two identical ordinary pairs give the double of a spanning cycle. With a doubled involution $x$ and an ordinary pair $\pm b$, each colour uses one rung at each vertex, as both copies would close a digon. The remaining edges of each colour must be an alternating matching on each $b$-cycle. On two separate $b$-cycles this requires even $m$, and opposite matching choices on the two rails join every rung in one cycle of each colour. On one $2m$-cycle the antipode preserves the matching for even $m$, giving squares, spanning only for $m=2$. For odd $m$ two steps act on the even vertices by $(m\pm1)/2$ modulo $m$, both units.
+
+For four involutory incidences the partitions $4$ and $2+2$ give two digons or two squares. For $3+1$ both spanning squares need the single sides. In type $2+1+1$ the two single directions form square layers. The repeated direction either joins two such squares by rungs or is the antipode within one square. Both are the positive even-layer or $m=2$ cases just proved. This exhausts the multiplicities.
+\end{proof}
+
+\section{Projections with a repeated ordinary direction}\label{sec:collision}
+A quotient of three ordinary directions can be a connected sextic multigraph even when the original graph is simple. We need the following distinction. When an involutory image occurs we shall be able to change the fibre upstairs. When all images are ordinary the quotient itself has an exact classification.
+
+\begin{theorem}\label{th:collision}
+A connected labelled quotient on three nonzero ordinary pairs has a Hamilton decomposition except when two of its pairs coincide, say $x,x,y$, and
+\[
+  |x|=4,\qquad m=[Q:\cyc{x}]\ge3,\qquad my=rx,\qquad m\not\equiv r\pmod2 .
+\]
+In particular every connected loopless sextic abelian Cayley multigraph on three signed pairs of odd group order decomposes.
+\end{theorem}
+For three distinct inverse pairs the quotient is simple. At odd order apply Westlund, Liu and Kreher~\cite{WLK09}. Only the even-order distinct-pair branch uses Peng and Wu~\cite{PW}. For coincident pairs we give the proof here. At odd order the displayed order-four exception cannot occur. A tripled pair is a tripled spanning cycle. For the repeated pair write $wx=0,\ my=rx$ with $0\le r<w$. Representatives $ix+jy$, $0\le i<w$, $0\le j<m$, are unique. If $m=1$, peel one copy of the generating $x$-cycle and apply the quartic theorem. For $m\ge2$ the layers are doubled cycles, with seam $+r$. A three-colour mixed interface permits the insertion of Lemma~\ref{lem:insert}. Every decomposition with at least four layers has such an interface because each of the three colours misses at most one cut. Thus periods $2,3,4,5$ suffice if periods four and five have decompositions.
+
+\paragraph{Squares and ladders.}
+We record the related collisions of involutory images at quotient orders at least five. An image supplied by an ordinary direction that becomes an involution is doubled. Multiplicity at least four cannot be covered by three spanning cycles. For three independent involutory images the graph is the doubled cube. A decomposition would partition its omitted edges into three perfect matchings of the cube, and each pair of their bijections between parts of size four would differ by a $4$-cycle. The product of the three relative signs is positive. Dependent triples of distinct involutions have order four.
+
+With a doubled involution and a repeated ordinary direction, the graph is the double of a cubic prism or M\"obius ladder, with $m\ge3$ rungs. Omitting one perfect matching per Hamilton cycle gives a partition into three matchings, every pair of which must unite to a Hamilton cycle. Conversely such a partition decomposes the doubled edges by taking the three pairwise unions. In cubic-graph terminology this is a perfect $1$-factorization, and a cubic graph admitting one is a Kotzig graph. If the rail colours on one interface differ, each next interface exchanges them, and all rungs have the third colour. Deleting the rungs forces the M\"obius seam and the exchange closes exactly when $m$ is odd. The other two complements then traverse all rungs. If the rail colours on one interface agree they agree on each interface, and adjacent interfaces have distinct colours. A colour occurring twice disconnects its complement. Thus $m=3$, where giving the three interfaces different colours leaves two rail paths capped at both ends for each complement. The prism works just for $m=3$, the M\"obius ladder just for odd $m$.
+
+Two distinct doubled involutions $x,z$ give a doubled-square fibre on $\cyc{x,z}$. Let $\epsilon$ be the bit by which its seam permutes the square's bipartition. The same argument applies to an ordinary doubled $4$-cycle with rotation $r$, where $\epsilon=r\bmod2$. For $m\ge3$ the criterion is $m\equiv\epsilon\bmod2$. At $m=2$ all eligible nonzero seams work. To see necessity, add the level parity to the square bipartition. At mismatched parity every edge except the seam flips this bit. Each even-length tour must use an even number of seam edges, and therefore an even number of edges at each interface by the degree sum on a layer. Four interface edges leave some colour absent at every cut, impossible for $m\ge4$. For $m=3$ the three cuts miss distinct colours. The end layer of each colour is a spanning square path and contributes an adjacent pair of ports. Thus each cut uses one of the two square matching types. In a layer the two end colours omit distinct square edges $e,f$, and the middle colour gets $e,f$ with incoming ports off $e$ and outgoing ports off $f$. Opposite $e,f$ return the strands to their own sides, disconnecting the middle colour. Adjacent $e,f$ force consecutive matching types to alternate. At mismatched parity here the seam is the identity or half-turn, which preserves the types. Alternation on three cuts is impossible.
+
+For sufficiency write the colour omitted from the two copies of the link $h,h+1$ as $o_h$. Given the incoming interface word $b$, the outgoing colour at $h$ is obtained by deleting $b_h$ once from the multiset $\{o_{h-1},o_h\}$. Check the seam against $b$ and trace each colour. In square order $0,1,2,3$, the seven finite witnesses have $(m,\phi)$ equal to
+\[
+ (2,2301),\ (2,1032),\ (3,1032),\ (4,0123),\
+ (4,2301),\ (2,1230),\ (3,1230),
+\]
+where $\phi$ lists the images of the four positions. The verified words give a mixed cut at the extendible periods. Reversals and square symmetries cover all remaining seam representatives. For example at $(3,1032)$ take $b=0012$ and successive omissions $0012,1012,0121$. This proves the square criterion.
+
+\paragraph{Two coordinate systems for the ordinary collision.}
+For $w=3$, assign three different colour positions at each cut and move them all by a common $+1$ or $-1$ on each layer. Each colour takes the two-edge path through the third vertex of that triangle. The sums of two signs cover every residue modulo three, so the final positions can compensate any seam. Consider now $w\ge5$ and put $c=\gcd(w,r)$, $f=w/c$. At reduced period $t$ the $y$-direction has width $W=tf$ in $c$ columns in $x$-order. Each of the two labelled $x$-factors has $t$ circuits. When $f>1$ write $k=r/c$. The last $x$ interface has shift $\mu=t(k^{-1}\bmod f)$ since $ty=k(cx)$. At $f=1$ take $\mu=0$. The original $y$-interfaces consist of all height edges of a given start residue modulo $t$.
+
+For $c=1$, $y$ generates. At odd period and $w\ge6$ use two disjoint two-edge paths in the $x$-order, one for each copy. Alternating the two links along the $m-1$ interior interfaces joins all layers of that copy, and Lemma~\ref{lem:strip} lets each operation preserve the exterior circuit. At $w=5$ use $b=00012$ at period three. For $r=1$ take $00012,00012,00120$, and for $r=2$ take $00112,20121,12020$. These two verified routings have a mixed cut. Signs cover all unit twists. At even period start with two layers. In the order $+r$ of the exterior let $d$ be the unsigned distance of an $x$-edge. If $2(d+1)\le w$, switch the two $x$ copies on the ordinary interface at disjoint noncrossing chords $(0,d),(d+1,2d+1)$. The first cap preserves the exterior cycle, and the second pair lies in the same interval between the first cuts, so it also preserves that cycle. The interface carries $2,2,w-4$ edges. The only missing possibility is odd $w$ and $r=\pm2$. Choose $r=2$ and write column $h$ as $(A_h,B_h)$ with $B_h$ at position $h-1$ in layer two. Each consecutive pair of columns has two copies of each straight edge and one crossed matching. Assign the crossed matching to the three colours on $1,1,w-2$ interfaces respectively, and both straight matchings to the other colours. Every count is odd, so all return permutations are transpositions. Both original layer cuts are mixed.
+
+For $c\ge3$ and odd $m$ use $t=3$ for $m=3$ and $t=5$ otherwise. In the common frame of the two $x$-orders merge the first $t$ residues by alternating switches of heights $0,\ldots,t-2$ across the first two interfaces. They join three fibre columns by Lemma~\ref{lem:strip}. If an odd number of columns remains, use first the wrap link $t-1,0$ on the next interface. Its strands are codirected since the residue circuits can be oriented with alternating signs along their merging path. Attach further columns in pairs by the $p-1,p$ identity of Lemma~\ref{lem:strip}. All operated height edges start in $0,\ldots,t-1$. If $f\ge2$, put a second, adaptive strip on the first three columns at heights $t,\ldots,2t-2<W$. It joins all circuits of the second copy and preserves the fibre circuit. At $f=1,c=w\ge6$ use the first colour on four columns and the second on columns four through $c$. In the fourth column the first block replaced a single edge by a detour. Translate the second block to leave that edge intact, and substitute the detour. At $f=1,w=5$ take $b=00012$, omissions $02012,21201,10120$ at $t=3$. At $t=5$ prepend two copies of $00012$. The same word test verifies both.
+
+For $c\ge3$ and even $m$ take $t=2$ if $m=2$, and $t=4$ otherwise. Cap one $x$ order at the seam by opposite alternating matchings. Its $W$ open strands contract to a cycle. The unused seam and the two complementary matchings give one fibre-colour cycle on the two end columns, since $\mu$ is even. The surviving height edges run forward in both columns. Choose their starts even in the first, odd in the last.
+For $c\ge4$ use the first three path interfaces of the second colour at heights $0,2,1$ in that order, where a height denotes the edge from it to its successor. Here $W\ge4$ since at $t=2,W=2$ in the unreduced $m=2$ case, $y$ would be involutory. For $t=4$ these three squares merge the four residue circuits along links $01,23,12$. For $t=2$ the first two switches cut corresponding edges of the even- and odd-height circuits, identified by the translation $+1$. Cutting those two corresponding positions and putting in the caps gives two circuits, one for each interval between the cut positions. At the third interface height 1 is just downstream of the first cut in its row, and height 2 just downstream of the second in its row. They are on different intervals because no seam has been crossed and the two cut rows of each original circuit are distinct. The third switch therefore merges them. In both cases extend this sequence by pairs of heights $2,1$ on successive interfaces as needed. The identity for the three-row trace in Lemma~\ref{lem:strip} preserves the second Hamilton cycle. The first and last used heights always have even and odd parity respectively.
+For odd $c\ge5$ use $c-2$ interfaces, skipping the last path edge. Each one joins a new fibre column to the already joined end pair. For even $c\ge4$ use all $c-1$ path interfaces. All edges are available, including the even-start at the first and the odd-start at the last end. The first $c-2$ switches merge distinct fibre components. Direct the original end-column cycle positively on both of its columns. At each merge orient the new fibre oppositely to its predecessor, so all surviving vertical directions retain that orientation. At the last switch the two incident columns have the same direction since $c-2$ is even. This last switch preserves the fibre Hamilton cycle. This use of a capped colour and a coherent final switch bypasses the tree parity obstruction.
+For $c=3,t=2$ one ordinary square on the first path interface suffices. For $c=3,t=4$ call the columns $A,B,C$. Switch on $AB$ at heights 0 and 2 and on $BC$ at height 1. All are available and the second exterior colour merges along the three consecutive residue links. For the fibre colour these are three cuts on the cycle of $B$ and three on the merged end cycle. In $B$ the cyclic order is $0,1,2$. On the end cycle the cut at $C$-height 1 lies between the cuts at $A$-heights 0 and 2 exactly when $\mu=0$, since the unique intervening $C$ edge is at height $1\pm\mu$, with the sign set by the seam convention. For $\mu\ne0$ the two cyclic orders are opposite. Capping corresponding initial ends and corresponding terminal ends then produces one circuit. Indeed the return on the three cut labels is the cyclic successor of one order composed with the inverse successor of the other, a 3-cycle for opposite orders. For $\mu=0$ we have $W=t=4$, $f=1$, and the repeated direction has order $w=cf=3$, already settled by the triangle construction above.
+
+\paragraph{The two-column collision.}
+When $c=2$ and $m$ is even, the usual original-square switches have a parity obstruction. Orient the $y$-cycles by their $x$-coset parity and both copies of the $x$-cycles by their $y$-coset parity. Each disjoint original square toggles the circuit-count parity of both participating factors. Their total starts even and three Hamilton factors would give an odd total. A width insertion changes the pairing of an entire interval of strands.
+
+At $t=3$ and $c=2$ (so $f\ge3$) denote the $x$ interfaces by $P:U_hV_h$ and $T:V_hU_{h+\mu}$. Switch copy one against the height cycles at $(P,0),(P,4),(T,2)$. The first two join the $01$ and $12$ residue circuits, and the third hits codirected strands of residues $2,0$. The first two cuts leave the height factor in two circuits, corresponding to the two intervals between starts $0,4$. The third joins them because $2$ and $2+\mu$ lie in different intervals ($3\le\mu\le W-3$). For the second copy take two-edge height paths starting at $U_h,V_h,U_{h+\mu}$. They are disjoint and intact if neither $h$ nor $h+1$ lies in $\{0,4,2+\mu,2,-\mu,4-\mu\}$ modulo $W$. At most twelve starts are forbidden. For $f=3$ the starts $7,5$ work at $\mu/3=1,2$, and for $f=4$ the starts $6,5$ work at $\mu/3=1,3$. Lemma~\ref{lem:strip} chooses the order of the two squares, preserving the height circuit and merging copy two. At each residue used by copy two, two edges are used by each $x$ colour and $2f-4>0$ remain. This gives a mixed original interface and every larger odd period.
+
+At $t=2$ put $L=2k$, $1\le k<f$, $\gcd(k,f)=1$, and label the rows $A,B$ modulo $w=2f$. The seam is $B_h A_{h+L}$. Write $b_h,u_h,s_h$ for the incoming seam, ordinary interface and outgoing seam colours at position $h$. With horizontal omission words $o_A,o_B$ as above the complete local equations are
+\[
+ \{b_h,u_h\}=\{(o_A)_{h-1},(o_A)_h\},\quad
+ \{u_h,s_h\}=\{(o_B)_{h-1},(o_B)_h\},\quad s_h=b_{h+L}
+\]
+as multisets. Use only $0,1$ on the seam. A positive position has $b_h=s_h=d$, $u_h=1-d$ and both preceding omissions $d$. A negative position has these same interface colours and both following omissions $d$. Reflection interchanges the two signs and replaces $k$ by $f-k$.
+
+Rotate a positive position to zero. Set $D=b_0\cdots b_{L-1}$ and $D'=b_1\cdots b_{L-1}b_0$. Replace the words $(b,o_A,o_B)$ by $(Db,D'o_A,D'o_B)$ at width $w+L$. In the inserted interval the seam colours at $i$ are both $D_i$ and the ordinary colour is $D_{i+1\bmod L}$. Its last omission is $d$, so all old local data and good positions survive. Every old seam strand whose end is in $0,\ldots,L-1$ is split at its own label.
+
+To check connectivity, colour 2 has two straight row strands. For colour $d$ the links between consecutive occurrences of $d$ run along both rows and turn across the ordinary edge just before the next occurrence. Each entering seam strand returns to its own label. For colour $c'=1-d$, if $c'$ does not occur in $D$, both horizontal boundary strands pass straight through. Otherwise let $J$ denote its last occurrence in $D$. Suppress the unchanged strands and write $l,r$ for the ends of each of the three affected strands. Following the two rows to the turn at $J$ gives the old and new pairings
+\[
+ \begin{aligned}
+ M_{\rm old}&=(A_l A_r,\ B_l B_r,\ J_l J_r),\\
+ M_{\rm new}&=(A_l B_l,\ B_r J_r,\ J_l A_r).
+ \end{aligned}
+\]
+The exterior matching contains $A_r B_r$, the ordinary edge at the original zero. It therefore contains neither $B_r J_r$ nor $J_l A_r$. An exterior pair $A_l B_l$ would already have closed the four-terminal circuit through $A_r B_r$ with $M_{\rm old}$, leaving $J$ separate, contrary to the original Hamilton cycle. Thus the exterior matching and $M_{\rm new}$ share no pair. Two perfect matchings on six terminals with this property form one alternating six-cycle. The intervals between successive occurrences account for every inserted vertex in its colour.
+
+The initial triples $(b,o_A,o_B)$ for $(f,k)=(3,1),(4,1),(5,2)$ are respectively
+\[
+\begin{gathered}
+ (101000,201001,200101),\quad
+ (00010101,00102101,10102100),\\
+ (1000100010,2010100101,2010101001).
+\end{gathered}
+\]
+Their ordinary words are $220101,10102210,2211010101$. Direct traversal verifies three Hamilton cycles in each. The latter two have positive and negative positions $2,6$ and $2,3$, respectively. Generate $(5,1)$ from $(4,1)$. For $f\ge6$ normalize $k<f/2$ by reflection. Then $f'=f-k\ge4$, $k<f'$ and $\gcd(f',k)=1$. The seed at $(f',k)$ with both signs grows to $(f,k)$ by the insertion. Reflect back when necessary. This gives a two-layer seed with an all-colour ordinary interface at every admissible twist. Lemma~\ref{lem:insert} now gives all even periods. This finishes Theorem~\ref{th:collision}.
+
+\section{Presentations containing involutions}\label{sec:involutions}
+Put $E=\cyc{S\cap A[2]}$. We use integers for binary vectors, with addition by exclusive-or. A preliminary census handles all simple connected inputs of orders $9$ through $16$. On each invariant-factor group let $j=|A[2]|-1$. The contribution at order $n$ is
+\[
+ \sum_{e=0,2,4,6,8}\binom je
+        \binom{(n-1-j)/2}{(8-e)/2}.
+\]
+Every set counted generates since no proper subgroup can contain eight nonzero elements. Across the group models this gives $7{,}034$. Enumerate automorphisms by assigning images to the invariant-factor basis, imposing the order relations and surjectivity. The resulting $88$ orbits each have four certified vertex tours. Comparison of the tours' consecutive unordered pairs, including closure, with the Cayley edge set proves the assertion.
+
+\paragraph{Eight and six involutions.}
+Eight binary columns span $\F_2^r$, $4\le r\le8$. This is a cubelike graph. The map taking the eight coordinate vectors to the marked columns realizes it as the quotient of the hypercube $Q_8$ by its binary linear relation code. At rank four the matroid partition criterion~\cite{Edmonds} gives two bases unless a subset has more than twice its rank. Only a whole punctured three-space can violate the condition, leaving one outsider. Each basis gives a four-cube and hence two Hamilton cycles. In the exception the graph is $K_8\square K_2$. Delete a vertex from a Walecki decomposition of $K_9$ to get four spanning paths of $K_8$ with all eight ends distinct. Double each path across its endpoints to decompose the prism. At rank eight the graph is $Q_4\square Q_4$~\cite{Stong91}.
+
+At intermediate ranks put $d=8-r$. A $d$-row matrix generating the binary relation space has column multiplicities $n_t$, $t\in\F_2^d$. Enumerate the nonnegative tuples of sum eight satisfying
+\[
+ \sum_{\lambda\cdot t=1}n_t\ge3\qquad(0\ne\lambda\in\F_2^d).
+\]
+This excludes zero and repeated original columns. Row changes and coordinate permutations identify exactly the $\mathrm{GL}(d,2)$-orbits of tuples. Taking the eight coordinate images in the quotient by the row space recovers the marked graph. Ranks $5,6,7$ give $15,14,6$ orbits. Two coloops (zero relation columns) split off a square and leave a connected simple sextic, in $1,4,4$ cases respectively. Two further rank-six products are two disjoint four-circuits, and a four-circuit in direct sum with a triangle and a coloop. Both are $4+4$ products. For the nine coloop products $C_4\square F$, the connected simple even-order sextic $F$ has a decomposition by~\cite{PW}. For the two $4+4$ products the simple quartic theorem gives both factor decompositions. Stong~\cite{Stong91} now applies to all eleven. The remaining $14+8+2$ direct edge-colour words give four Hamilton cycles on the original vertices.
+
+For six involutions the ordinary generator $a$ lies outside $E$. Write $m=|a+E|$, $t=ma$. There are $m$ sextic binary layers and seam $+t$. For $t=0$ simplicity requires $m\ge3$, and the graph is $C_m\square F$. Here and in the zero-seam products below, $F$ is a connected simple even-order sextic on the fibre. Its decomposition from~\cite{PW} supplies the factor hypothesis of Stong~\cite{Stong91}. For $t\ne0$ use transverse seeds at $2,3$ and Lemma~\ref{lem:insert}. The six-column version of the relation-code enumeration gives $1,4,4,1$ classes at ranks $3,4,5,6$. For each column set $I$ enumerate its linear stabilizer by permuting the six columns and checking linear relations. The numbers of nonzero twist orbits are $2$ at rank three, $2,5,4,7$ at rank four, $7,8,5,3$ at rank five, and $6$ at rank six. Both periods for each of the $49$ twists have a transverse four-colouring, giving $98$ witnesses.
+
+\paragraph{Four involutions.}
+Up to binary isomorphism the four marks are $I=1234,1247,1248$ (digits denote separate columns). Both ordinary directions lie outside $E$, and their signed pairs give a quartic quotient. In an exceptional quotient of Proposition~\ref{prop:quartic}, one image is an involution. Adjoin its lift $a$ to $E$ with $2a=v\ne0$. The new sextic fibre $B=E+\cyc a$ has size $2|E|$. In the odd prism the remaining direction has odd period and its seam belongs to $E$. In the antipodal case its period is even and its seam lies in $a+E$. Zero seam gives an ordinary product. For the remaining cases minimize $v$ under $\operatorname{Aut}(E,I)$ and a twist under its stabilizer. At even period identify $a+u$ with $a+u+v$ by $a\mapsto-a$. For the three $I$ this gives respectively $13,6,26$ odd and $9,5,17$ even seeds, $76$ in total. Their transverse layers give all larger periods of the same parity.
+
+Suppose instead that the quotient has two Hamilton cycles. A full binary translation group of order eight or sixteen cannot act faithfully on a Hamilton cycle by rotations. Even the two matching caps of a chosen cycle need not survive an unknown path voltage. We therefore choose the terminal cap to be one complete direction matching. In the reflected Gray order $G_j=j\mathbin{\mathrm{xor}}\lfloor j/2\rfloor$, $0\le j<|E|$, the even-start edges have difference $1$. All basis directions used by this order belong to each displayed $I$. Use the odd-start matching at $U$ and the even-start matching at $V$ to cap one cut quotient Hamilton cycle. The terminal cap is fixed by every path transport.
+
+Straighten the cut matching to identity. The other quotient cycle supplies two $U$--$V$ arms with only terminal voltages $p,q$. The residual consists of these arms, the direct identity arm and the quartic fibre at each column, minus the two caps. Keep unit lengths fixed and shorten each longer arm to two or three according to parity. A seed needs three Hamilton cycles transverse on an interior layer of \emph{each} longer arm simultaneously. Repeated mirror insertion restores both lengths. The following orbit specification covers every choice of frames. Write the arms $(1,0),(k,p),(l,q)$ with $k\le l$. Permute equal-length arms, select a unit reference arm, subtract its voltage at the terminal end, and apply any linear map preserving $I$. Take the least resulting pair of shifts in the displayed length order. Direct arms with identical voltages would repeat a physical edge upstairs and are discarded. Coordinate changes precede the choice of Gray caps. Reselecting the reference preserves the terminal matching because it is a whole direction. After returning the residual to its original labelling, the original cut path still closes by its two caps. The six length pairs $11,12,13,22,23,33$ yield respectively $11,31,31,43,66,43$ representatives over the three fibres, all with transverse certificates ($225$).
+
+\paragraph{Two involutions and a decomposable quotient.}
+Write $E=\cyc{i,j}=C_2^2$, with full matchings $I,J$. The three remaining pairs give a loopless sextic multigraph on $N=|A/E|$ vertices. For $N\le4$ use the initial census. If the images are three distinct ordinary pairs, the simple quotient decomposes by~\cite{WLK09} at odd $N$ and by~\cite{PW} at even $N$. Repeated ordinary pairs are treated in Section~\ref{sec:collision}. In a decomposition of the quotient at $N\ge5$, cut one edge on each of two tours, choosing disjoint endpoint pairs. This is possible because the endpoints of the first meet at most four edges of the second. Cap each open tour with $J$ at its initial and $I$ at its terminal end. Both matchings are translation-invariant. The residual quartic consists of the third cycle of matchings, two chord matchings and the squares of $E$, reduced to one matching at each of the four chord ends.
+
+Denote this double cut-and-cap construction by $F_4$. In root cyclic order the chords are adjacent ($01,23$) or crossing ($02,13$). Gauge their shifts to zero. Translating both ends of the second chord makes one joining arc have sum zero, leaving three sums in $E$. Keep genuine lengths one and two. Reduce larger lengths to three or four by parity. Each such longer arc has a mixed interface by Lemma~\ref{lem:insert} with $k=2$, so no extra marked property of the seed is needed. To reproduce its canonical key, normalize under the dihedral permutations preserving the untyped chords and the global swap of the two binary coordinates, restoring the chosen joining shift to zero after each permutation. Discard length sum below five and a unit arc parallel to a chord of the same shift. Orient the adjacent chords with initial ends $0,2$, the crossing chords with initial ends $0,1$, after minimization. All $2{,}706$ adjacent and $1{,}407$ crossing hexadecimal edge words traverse two spanning residual circuits. The two extracted cycles use the actual uncut paths, so these $4{,}113$ certificates prove the lift.
+
+\paragraph{Changing the fibre.}
+There are two reasons why the preceding cut may be unavailable. First an ordinary image can be involutory. Adjoin one such lift $a$, giving $B=\cyc{E,a}$ of order eight with $2a=v$, where up to interchange $v=i$ or $i+j$. If a second ordinary direction is inside $B$, the sextic fibre is already on $B$. Otherwise the exterior quartic quotient is covered by Proposition~\ref{prop:quartic}. If it is exceptional, adjoin a second lift $b$ with $2b\in B\setminus\{0\}$ to get a sextic fibre of order sixteen. For its odd-prism quotient take nonzero twist in $B$ at period three, and for its antipodal quotient take twist in $b+B$ at period two.
+
+For a decomposable quartic quotient on the order-eight fibre use the same three-arm residual. Here $B=C_4\oplus C_2$, with $a$ generating the first coordinate. As second generator take $j$ if $2a=i$, and $i$ if $2a=i+j$. Encode the four $a$-coordinates in the order $0,1,3,2$ and add $4$ times the second coordinate. When $2a=i$ the step differences are $1,2,3,4$ and $i$ has difference $3$. Apply the linear change $1\mapsto2,\,2\mapsto3,\,4\mapsto4$. When $2a=i+j$ the differences are $1,2,4,7$ and $i$ has difference $4$. Exchange $1,4$. In each case the even-start Gray matching pulls back to the entire $i$-matching. For $(p,q)\in E^2$ every arm voltage is a binary translation. To use a canonical binary certificate the terminal direction $1$ must also pull back to a genuine involution matching, fixed even under a path voltage in $B\setminus E$. In the first marking the two genuine directions are $1,4$. The stabilizer fixes $4$ and permutes $1,2,3$. After any change of reference, both shifts are in $\{0,1,4,5\}$, and their least images are attained with $1$ fixed. In the second marking the genuine pair is $\{1,7\}$. The stabilizer permutes the four columns $1,2,4,7$ arbitrarily, since their sum is zero and every three are independent. A normalized shift is zero, one member of the genuine pair, or its binary sum. If the first nonzero shift is a member, its least image is $1$. If it is the sum, its least image is $3$, attained by the pair $\{1,2\}$ or $\{4,7\}$. The first pair also minimizes the next shift, interchanging its members if necessary. Consequently at every least representative we may choose an identification taking a genuine direction to $1$. This applies after minimizing over arm permutations as well. The $225$-record catalogue therefore supplies the required residuals and the two pulled-back caps close the actual path. Lengths $(1,1)$ give an original graph on sixteen vertices. For the five other length pairs minimize as above, allowing simultaneous negation of shifts and the root-fixing fibre automorphisms $g$ permuting the $i,j$ matchings for which
+\[
+ g(x+s)=g(x)+g(s)\qquad(x\in B,\ s=p,q)
+\]
+after each choice of reference. These tests enumerate at most $7!$ permutations. Choose caps after transporting to the representative. The remaining lists have $76$ and $58$ entries respectively. All $134$ residuals have the required transverse decomposition.
+
+Second, if all three images are ordinary, Theorem~\ref{th:collision} leaves precisely the negative doubled order-four case. Write $B'=E+\cyc a$, $4a=v\in E$, and write its other repeated lift $b=a+d$, $0\ne d\in E$, after a sign. This is a sextic fibre of order sixteen. For $m$ even and $r$ odd the terminal twist is in $ra+E$, $r=1,3$, at period two. For $m$ odd and $r=0,2$ use the nonzero twists of $ra+E$ at period three. All zero twists allowed in these reductions are ordinary products.
+
+For precision, order-sixteen stacks from these two reductions are identified at each base period by isomorphism of the uncoloured fibre graph together with its permutation $x\mapsto x+t$. A rooted comparison suffices by translation. Inversion handles $-t$. Enumerating images of the marked generators first gives $44,74$ group markings at lengths $2,3$. After exact graph-and-permutation isomorphism and reuse of the certified order-sixteen binary and exceptional stacks, $30+39=69$ further transverse certificates suffice. For the order-eight sextic case the graph is $K_8$ minus the $i+j$ matching. Twists in $E$ reuse the binary stack by identifying the orbits of $\cyc{t,i+j}$. Outside $E$ an automorphism fixing $E$ sends $a$ to the twist. Here are the four remaining path-cover templates explicitly. Write $e+qa$ as $e+4q$ for $e=0,1,2,3$ in binary coordinates, $q=0,1$. The entries in each row are the four pairs of paths starting at port pairs $01,23,45,67$.
+\begin{center}\small
+\begin{tabular}{@{}lcllll@{}}\toprule
+Cover & Shift & $01$ & $23$ & $45$ & $67$\\\midrule
+Common & 2 & 0762/1543 & 2750/3641 & 4206/5317 & 6104/7325\\
+$v=1,\ L=2$ & 7 & 054326/17 & 270614/35 & 4673/5102 & 631/75240\\
+$v=1,\ L=3$ & 5 & 076324/15 & 250416/37 & 431/57260 & 6453/7102\\
+$v=3,\ L=2$ & 5 & 076324/15 & 250416/37 & 43/571062 & 64531/720\\
+$v=3,\ L=3$ & 7 & 054326/17 & 270614/35 & 46731/520 & 63/751042\\\bottomrule
+\end{tabular}
+\end{center}
+Use $L-1$ common rows and the specified final row, translating by the accumulated shifts. Their sum is $-a$. Each colour covers the eight vertices, and every row uses the 24 edges once. The common row preserves the order of each translated pair and the final row reverses it. The seam therefore gives one two-port circuit of each colour. The $134+69=203$ file certificates count the three-arm and sixteen-point cases. The four displayed templates are additional. This completes the proof of Theorem~\ref{mainA}.
+
+\section{Unit stacks at both parities}\label{sec:unit}
+Start with a Hamilton decomposition $F_1,F_2,F_3$ of the cyclic fibre. At odd fibre order it exists by~\cite{WLK09}, and for a general connected simple even-order sextic circulant we invoke~\cite{PW}. If the three inner jumps each generate $C_h$, their natural tours already supply the input. Circular distances, successors and crossings in this section are in the seam order on $C_h$. The exterior matchings by themselves form one Hamilton cycle since the final translation is $+1$.
+
+For odd $m$ and $h\ge19$ choose three disjoint two-edge paths, one on each $F_j$. Each forbidden vertex eliminates at most three starts on a given oriented cycle, and the last choice must avoid at most six vertices. For each path switch alternately on its two edges along the $m-1$ internal interfaces. Its inner colour joins a fresh layer at each step. On the exterior use the preserving choice in Lemma~\ref{lem:strip}, successively for the three paths. Their supports are disjoint and the strip length is even.
+
+For $7\le h\le18$ use a seven-vertex path whose alternate edges give two matchings $L,R$, each with one edge of each fibre colour. With $\sigma$ the circular successor on these seven positions require both $L\cup\sigma(L)$ and $L\cup\sigma(R)$ to be spanning paths. Switch $L,R,L,R,\ldots$ on successive internal interfaces. Each inner colour merges the next layer along a different edge from the preceding switch. Gluing adjacent caps makes a single through strand since $L\cup R$ is a path. On suppressing unused positions the seam acts by $\sigma$ and the two endpoint tests close the exterior at the two parities. There are $1,1,4,4,10,10,20,19,35,34,56,52$ triples of distances at the successive orders, obtained by taking $0<d_1<d_2<d_3<h/2$, $\gcd(h,d_1,d_2,d_3)=1$. For each of the $246$ triples the finite check constructs three tours and the marked path, checks the two successor tests and traces periods two and three.
+
+\begin{proposition}[Interlacement of two-edge paths]\label{prop:interlace}
+For $h=2k+1\ge19$, take the three jump subgraphs of lengths $1,k-1,k$ in $C_h$. No three vertex-disjoint two-edge paths, one in each, admit a choice of one edge per path with even crossing parity. These subgraphs are Hamilton factors precisely when $\gcd(h,k-1)=1$, giving infinitely many counterexamples with three Hamilton factors.
+\end{proposition}
+\begin{proof}
+A boundary edge contributes no crossing. Fix $(0,k-1)$ in the second colour. Four translates of a $k$-edge meet an end and $2(k-2)$ cross, by placing either end strictly inside the short arc. The unique disjoint noncrossing edge is $(k,2k)$. Its two extensions in its own colour hit $0$ and $k-1$. In particular $h=19$ gives the Hamilton factors of jumps $1,8,9$. The leaf chord of any two-edge path of the boundary factor also cuts off just its middle vertex, so it cannot interlace the leaf chord of a disjoint path.
+\end{proof}
+This example prevents us from choosing three extendible chords at period two. We first join the two layers using three bare edges. To add two layers afterwards, we can select new paths at a seam that still consists entirely of exterior edges.
+
+\begin{lemma}[Clean-seam extension]\label{lem:clean}
+Let $h\ge19$. If three edge-disjoint Hamilton factors on $h$ circularly ordered positions have an independent matching $L$ of one edge per colour with an even number of crossing pairs, then their unit stack decomposes at every even period.
+\end{lemma}
+\begin{proof}
+Switch the three squares on the ordinary interface of the two-layer stack. Contract all other positions around the seam. The exterior has the circuit structure of $L\cup\sigma(L)$ on six ends. Of the $15$ pairings of six circular points, the numbers with $0,1,2,3$ crossings are $5,6,3,1$, and the numbers sharing no edge with their successor translate are $5,0,3,0$ (pair the first point with each possible mate and pair the remaining four). Thus the exterior is Hamiltonian, each inner colour joins its two cycles, and the seam is untouched.
+
+Insert two fresh copies before the seam with the old translation on the final interface. Subdivision preserves the exterior circuit. Each fibre colour has an old Hamilton cycle and two fresh cycles, with just one original edge damaged in the last old layer of each colour. Choose a two-edge path of the first colour through an end of the damaged edge of colour three, avoiding the first colour's damaged edge. At most two of the three starts through that vertex are forbidden. In the second colour at most $9+2$ starts are forbidden. In the third at most $18$ starts hit the six earlier positions and these already include both starts using its damaged edge. Switch the two links of each chosen path on the two new ordinary interfaces in the order preserving the exterior by Lemma~\ref{lem:strip}. Each square joins a fresh inner circuit. The seam is again untouched and the new last layer has one damaged edge per colour. This proves induction.
+\end{proof}
+
+\begin{lemma}[Two factors]\label{lem:twofactor}
+Let two edge-disjoint Hamilton cycles on $h\ge5$ circularly ordered positions have simple union. They contain independent noncrossing edges, one of each colour. Any independent such pair (crossing is allowed for this second assertion) extends by a second matching, one different edge per colour, so the union consists of even alternating paths on at most six vertices.
+\end{lemma}
+\begin{proof}
+Simplicity ensures that the ends of an edge meet four distinct opposite-colour edges, leaving exactly $h-4$ disjoint ones. The unit-stack fibre is simple. In the doubled pentagram (two copies of $C_5(2)$) the count changes and every independent opposite-colour pair crosses. If all independent pairs crossed in the simple union, a chord of length $d\le h/2$ would be crossed by all $h-4$ disjoint opposite-colour edges, but at most $2(d-1)$ can cross. Thus at odd $h=2k+1$ only length $k$ can occur. At even $h=2k$ only lengths $k-1,k$ can. These supply total degree at most two or three, respectively. For extension let the first red and blue edges be $uv$ and $xy$. If a red cross-edge exists, call it $ux$. Some blue edge from $v$ or $y$ leaves these four vertices, since otherwise the blue neighbours of $v$ are $x,y$, making a blue triangle. This edge and $ux$ complete a four-edge alternating path. The argument with colours interchanged covers a blue cross-edge. With no cross-edge the two further neighbours at the ends of each of the original edges are distinct outside vertices. Choose different outside neighbours in the two colours, producing two paths of length two.
+\end{proof}
+
+\paragraph{The seam-step case.}
+Suppose $d_1=1$ and $h\ge19$. For two matchings $L,R$ alternating as above, if $L\cup R$ consists of even alternating paths, its unmatched $L$ ports go bijectively to unmatched $R$ ports. Gluing the reverse junction gives the inverse bijection. At even period the exterior before the seam has matching $L$ at both ends and identity on the remaining ports, also for $m=2$. For two independent edges in $L$ the successor test asks that they do not cross. For three it asks even crossing parity.
+
+If one fibre factor contains at least nineteen boundary edges, apply Lemma~\ref{lem:twofactor} to the other two factors, giving $L,R$ on at most six positions. These forbid at most eighteen oriented two-edge starts in the first factor. Some path starting with a boundary edge survives. Add its first edge to $L$ and its next edge to $R$. Then $L$ has zero crossings and $L\cup R$ has only even alternating paths. When the other two jumps jointly generate $C_h$, keep the boundary cycle as one factor and decompose the complementary quartic. At $h\ge55$ any fibre decomposition contains a factor with at least $\lceil h/3\rceil\ge19$ boundary edges.
+
+Write the other distances $d<e$, $g=\gcd(h,d,e)>1$ and $k=h/g$. The inner sextic is itself a $g$-layer unit stack with quartic fibre of order $k\ge5$, of steps $d/g,e/g$. Decompose the quartic. At even $g$ use the two-factor matching construction just proved. At odd $g$ with $k\ge10$, two disjoint two-edge paths exist (at most nine starts are lost) and the even-length three-strand operation joins the layers. Four unit edges per internal interface change colour. Thus a resulting inner tour has $h-4(g-1)$ boundary edges. When $h\ge6e+3$, choose three disjoint intervals of $2e+1$ positions and use the path of the $j$th fibre tour through the middle of interval $j$. Its two edges lie in that interval. Their alternating strip at even period caps the same pair at either end with one through strand. The three operated pairs are consecutive blocks in their induced circular order, so their successor translate joins all three. The remaining triples are exactly
+\[
+\begin{gathered}
+19\le h\le54,\quad 2\le d<e<h/2,\quad g>1,\quad h<6e+3,\\
+h-4(g-1)<19\quad\text{or}\quad (g\text{ odd and }h/g<10).
+\end{gathered}
+\]
+The $57$ finite cases are covered by constructing the quartic tours, forming three actual inner tours, and finding the balanced matchings with a disjoint boundary-edge path on those tours. The check includes the corresponding four-layer decomposition. The alternating-path argument gives every even period. This proves the seam-step case independently of the argument that follows.
+
+\paragraph{Circulant fibres without the seam step.}
+Assume $h\ge19$, $s=d_1\ge2$, $e=d_3$. We prove the existence condition in Lemma~\ref{lem:clean} for any chosen Hamilton decomposition of the sextic. Given two independent noncrossing chords of different colours, discard their four ends. At each other position take the parity of membership in the two chosen open arcs. A same-class edge of the third factor crosses zero or two of the chords. Any class of size $>h/2$ contains such an edge, and at size $h/2$ in even order it can fail only if it is one of that factor's two alternating classes.
+
+Strictly nest a length-$s$ edge inside a length-$e$ edge. The short interior and the long exterior have total size $h-(e-s)-2>h/2$. Under failure the two edges have the same colour. If $e-s\ge3$, the possible short starts inside a long arc include two consecutive positions. Translating the arc through all positions forces every short and long edge to have the same colour, exceeding its $h$ edges. For disjoint closed arcs of lengths $p,q$ the class sizes are $p+q-2$ and $h-p-q-2$. If $|p+q-h/2|>2$, failure again forces the same colour. For first start $i$ the second starts range from $i+p+1$ to $i+h-q-1$. With two consecutive choices their translations force both lengths monochromatic. For distinct lengths this is impossible.
+
+It remains that the distances are $x-1,x,x+1$. If $h>4x+2$ use $p,q=x-1,x$. If $h<4x-2$ use $x,x+1$. In the latter case the interval of starts has length at least two except at $h=2x+3$. There $x\ge8$ and $x-1,x$ instead satisfy the strict test. Write therefore $h=4x+r$, $|r|\le2$, $x\ge5$. For $r>0$ apply the equal-length test to $p=x-1$, and for $r<0$ to $p=x+1$. One whole outer length must be monochromatic. When $r=0$ fix a length-$(x-1)$ start $i$. The $2x+1$ disjoint starts $i+x,\ldots,i+3x$ give distinct sets of size $h/2$ outside the two closed arcs. Failure allows at most four of these edges to differ in colour from the first, since each such set must alternate on one of the two possible third factors. The intervals for $i$ and $i+1$ overlap in $2x>8$ starts. Some edge there must agree with both, forcing the whole length monochromatic again.
+
+This outer length $p$ now generates $C_h$. The remaining lengths are consecutive, and some two-edge path in the other factors has leaf chord of distance at least four. Indeed equal-sign steps or successive steps of one length without backtracking have leaf distance at least $\min(2x-2,h-2x-2)\ge6$. In a tour avoiding every such path, lengths and signs alternate, forcing even length and net displacement $\pm h/2$, impossible. The natural $p$-tour also has a two-edge path with leaf distance at least four. For two leaf chords of lengths $b,c\le h/2$ exactly $2(\min(b,c)-1)$ translations of one give a proper crossing, by counting strict interior endpoints of the shorter arc. At most five of these identify a middle vertex with a vertex of the other path. Translate the natural path to get disjoint paths with crossing leaf chords. Choose an edge of the third factor avoiding their six vertices (at most twelve edges are excluded). For the four choices of one edge of each path the sum of the total crossing parities modulo two equals the crossing of the leaf chords. Indeed the contributions of the fixed edge cancel in pairs and the two middle vertices cancel in the bilinear crossing count. The sum is one, so at least one choice has even crossing parity. This supplies $L$. In particular the argument covers $h=12u$ with distances $3u-1,3u,3u+1$ whenever these specify the stated fibre.
+
+Finally normalize a generating jump of $C_n$ to $a$. The complementary three directions span a cyclic subgroup $H$. If $m=[A:H]=1$, remove the $a$-cycle. The remaining sextic is connected and simple, so apply~\cite{WLK09} at odd order and~\cite{PW} in the general even-order case. For example, in $C_{210}$ with jumps $1,6,10,15$ the last three jointly generate, although every two of them lie in a proper subgroup. If $m\ge2$, then $ma$ generates $H$. The normal forms $ja+u$ identify the graph with the unit stack just decomposed. This proves Theorem~\ref{mainC}.
+
+\section{Three runs and odd component counts}\label{sec:runs}
+In $D(4,w,N)$ use a separate cyclic height frame along each exterior order $C_j$. Outside its seam the matchings in that frame are straight. The component labels are the residues modulo $t_j=\gcd(w,\mu_j)$. A switch $(i,p)$ uses two consecutive heights $p,p+1$ on interface $i$ of an open run. A common phase translates all heights of one construction.
+
+\begin{lemma}[An open run]\label{lem:run}
+On $s$ consecutive interfaces in one exterior order of count $t$, the following schedules join its $t$ circuits and all $s+1$ fresh fibre columns. For odd $t$ any $s\ge2$ works. For even $t$ take odd $s\ge3$. A single interface suffices for $t=1,2$. Each operated edge of the first column acquires its own detour with the same ends, and these detours together cover all other vertices of the block.
+\end{lemma}
+\begin{proof}
+For odd $t\ge3$ switch at $(k\bmod2,k)$, $0\le k<t-1$. Consecutive residue links form a spanning path, and the even-length strip joins the first three columns. If $s-2$ is odd, attach interface 2 at $t-1$. This switch is available because the first and last residues have the same orientation when the original circuits are oriented alternately along the path. For even $t\ge4$ use $0\le k<t-2$ in that strip and then $(2,t-2)$, joining the last residue and the fourth column. At $t=2$ use $(0,0)$ alone to start. At $t=1$ use a single codirected switch if $s$ is odd. For even $s$ use the preserving two-interface choice of Lemma~\ref{lem:strip}. The remaining interfaces come in pairs and follow the rightmost square at height $p$ by heights $p-1,p$. Each attaches a fresh column and preserves the exterior boundary pairing.
+
+For a strip of even height length $d$ starting on $AB$ in columns $A,B,C$, the detour of $A_kA_{k+1}$ for even $2\le k\le d-2$ is
+\[
+ A_k B_k C_k C_{k+1} B_{k+1} A_{k+1}.
+\]
+The only unmatched ends left after tracing these paths are $A_0,A_1$. No separate circuit remains by the three-column trace. Thus the rest of $B,C$ gives their detour. Interchanging the two interfaces in the adaptive length-two case leaves only one operated edge of $A$. Later one-column attachments lengthen existing detours. This proves the stronger endpoint assertion.
+\end{proof}
+
+\begin{theorem}[Spanning runs]\label{th:runs}
+Suppose a spanning path of the base consists of three successive runs, one on each given Hamilton order. Use on each a length allowed by Lemma~\ref{lem:run} for its count. Then $D(4,w,N)$ holds. At odd $N$ a spanning cycle of three odd runs of length at least three suffices for every count pattern. In particular three coincident orders work for odd counts at $N\ge9$ and for all counts at even width $w\ge4$ when $N$ is odd and at least nine or even and at least ten.
+\end{theorem}
+\begin{proof}
+At a common column a run uses a singleton of edge starts or a translate of $0,2,\ldots,2l-2$ with $l\le\lfloor w/2\rfloor$. This is true at the last column as well (only an unextended two-interface strip can use more than one edge there). Translate the next block so the two progressions start at 0 and 1 relative to a common origin. They are disjoint even at odd width. The detours in Lemma~\ref{lem:run} attach to the existing circuit without reconnecting different edges. Each exterior colour undergoes its own schedule.
+
+On the stated spanning cycle, if some count is odd, delete the first edge of its run to obtain the preceding path. If all counts are even, fix the first phase, fit the second and then the third. Each block uses one last-column edge and at most $w/2-1$ first-column edges. The two neighbours together forbid fewer than $w$ phases. Postpone the last square of the last block. The open path up to it has connected the fibre by the same detours. At $t=2$ its first two attachments also connect the initial three columns when $s=3$. Orient surviving height edges alternately by column along the open path. Each previous square respects these signs. The ends of the last interface have the same sign since $N$ is odd, and its two codirected edges reconnect to one circuit. For coincident orders use cycle lengths $3,3,N-6$ at odd $N$. At even $N$ start with runs of length $2$ for odd counts and $3$ for even counts. To reach $N-1$, put the excess on an odd count when one exists, or distribute the even excess among the three even counts. For all counts odd a path works also at either parity from $N=7$.
+\end{proof}
+
+\begin{theorem}[Width-independent odd-count bound]\label{th:oddwidth}
+If all $t_j$ are odd, $N\ge77$ suffices for all $w\ge3$, in particular for every odd width with unrestricted rotations. For $w\ge28$ it suffices that $N\ge45$ at odd $N$ or $N\ge48$ at even $N$. For $w\ge58$ these bounds are $39$ and $42$.
+\end{theorem}
+\begin{proof}
+First suppose $w\ge10$. Choose a nonprimitive exterior order as root ($t_1>1$). When all are primitive simply retain one for the quartic ring. Begin on its first $b=3$ columns for odd $N$, $b=4$ for even $N$, by Lemma~\ref{lem:run}. For each other order divide its $t_j-1$ successive residue links into even pieces of length at most $\ell=2\lfloor(w-4)/6\rfloor$. Reserve a consecutive triple of columns in its order for each piece. At most seven pieces per colour suffice. For $10\le w\le15$ this follows by substitution. For $w=6d+4+u$, $0\le u\le5$, $d\ge2$, it follows from $w-1\le6d+8\le14d$. Partition each satellite order into disjoint triples and discard those hitting the $b$ initial columns. There are at least 22 triples per pool. Choosing seven from the first pool uniformly leaves at least $22\binom{19}7/\binom{22}7>6$ untouched triples in the other on average. This gives the desired disjoint selection. At $w\ge28$ four pieces suffice since $d\ge4$ and $6d+8\le8d$. Twelve triples per pool suffice as $12\binom94/\binom{12}4>3$, giving $45,48$.
+
+At $w\ge58$ a fourth piece has at most eight links. Ten triples per pool suffice if intersections are permitted only between the two short pieces. Join triples that meet, and complete their bipartite graph to a cubic bipartite multigraph by adding edges between degree deficits. Three right vertices have at most six neighbours. Indeed a component with at least three right vertices has a cycle of length at most six, since in the absence of parallel edges and of $4$- and $6$-cycles the first and third levels from a right vertex would contain $3+12$ distinct left vertices. Enlarge the right vertices on a short cycle to a connected selection of three, adding at most two new neighbours per vertex. If all components are smaller, choose three right vertices in components totalling at most four left vertices. Select four left vertices avoiding these three. If fewer than four right vertices avoid that selection, the other seven right vertices receive at most twelve incidences, so one meets just one selected left vertex. Make these the short pair. A common phase of the second colour fits its short piece clear of the other in every shared column because each of at most three contacts excludes at most $8+8-1=15$ phases. This gives the pools at $N=39,42$.
+
+Reserve for each piece the consecutive vertical-edge starts in its three columns in its own frame. Attach the remaining $N-b$ root columns in successive pairs. For each three-column rectangle choose a phase $h$ so the two vertical edge starts $h,h+1$ of the path on $h,h+1,h+2$ avoid the reservations in each column, after translation to its frame. An interval $I$ of at most $\ell$ protected starts forbids phases in $I\cup(I-1)$, at most $\ell+1$. At a shared short triple the two intervals together cost at most $2(8+1)\le\ell+1$. Over the three columns $3(\ell+1)=6\lfloor(w-4)/6\rfloor+3\le w-1$. In particular at $w=10$ we have $\ell=2$ and at most nine forbidden phases. Lemma~\ref{lem:strip} gives a side preserving the root circuit. Each square joins a fresh fibre column. If an incoming height edge was used in the preceding root operation, its cap already pairs those two initial strands. The choice that would reuse it closes a proper circuit and necessarily loses the six-terminal test. When all columns are joined, apply the preserving strip orientation to each reserved piece. Its links join consecutive distinct residue components and its fibre detours preserve a single circuit. Successive pieces in one colour use adjacent residue links. If they share an exterior strand, reusing a cap at that boundary is again the losing choice.
+
+For odd $w=3,5,7,9$ there is a direct sweep. On each satellite choose $l_j=t_j-1$ disjoint base edges, reserving the last $w+1$ root columns. At $w=3$ also keep endpoints of different selected edges nonadjacent in the root order. Each greedy choice forbids at most $w+1+6(l_2+l_3-1)<N/2$ vertices at $w=3,N\ge77$. At widths $5,7,9$ fixed matchings of size $\lfloor N/2\rfloor$ suffice when $N\ge2(w+1+2l_2+l_3)$, whose right side is at most $8w-4$. Use these squares to link each satellite's residue circuits successively. For a selected edge $ab$ in increasing root order replace the outgoing path edge of $a$ by $ab$. This makes a tree, since each vertex except the last points forward. Gauge the open root path straight. At each retained interface before the suffix choose a switch which leaves no closed component in the open root diagram. Left frontier ends already paired on one path forbid at most $\lfloor w/2\rfloor$ adjacent heights. These include a preceding root cap. At most two satellite heights are blocked (at $w=3$ at most one by separation), so a choice exists. Close the seam provisionally. All resulting circuits meet the untouched suffix. Consecutive heights there give a connected graph on these circuits. On successive unused interfaces switch on a spanning tree of their labels to merge them. The preceding cap cannot block an edge joining distinct circuits. On each remaining suffix interface some two consecutive strands are codirected by oddness of $w$. Their switch preserves the circuit. The preceding cap connects oppositely directed strands. Throughout, all the fibre mergers use edges of the specified tree.
+
+For $w=4,8$ odd counts are primitive. At $w=6$ the only nonprimitive count is three. Reserve the initial $b$ columns and select two satellite edges per nonprimitive satellite as above, keeping different pairs nonadjacent in root order. At most $4+6(4-1)=22$ forbidden vertices suffice. Install the residue mergers and the initial root strip. In the same tree the $N-b-\sum l_j$ remaining root interfaces are even in number. Apply the two-interface strip in order on successive pairs, suppressing intervening straight strands. Each interface touches at most one previously used satellite end, so a pair excludes at most four starts out of six. A preceding root cap is again excluded by the connectivity test. This proves all the stated bounds.
+\end{proof}
+
+\section{Odd-order quotients and the proof of Theorem B}\label{sec:odd}
+For a direction $s$ put $H_s=\cyc{s}$. At odd order $2u\in H_s$ precisely when $u\in H_s$. If all four indices are odd at even order, the Sylow $2$-subgroup $P$ is cyclic and each $s$ projects to a generator of $P$. Each quotient $A/H_s$ is odd, so the same containment equivalence holds. Strong components of the arrow digraph are the classes of equal subgroups. Its sinks are the represented inclusion-minimal subgroups. A lone representative of a minimum has zero outdegree. We prove Theorem~\ref{mainB} independently of the general simple sextic theorem~\cite{PW}.
+
+\paragraph{Multiple representatives of a minimum.}
+Four equal subgroups give four natural tours. If $H$ occurs twice as a minimum, the outer two directions are nonzero in $A/H$ and give ordinary pairs. This quartic quotient is simple or a doubled generating cycle. Pair each quotient tour with one of the two natural tours in $H$. Every translation rotates both fibre orders, giving two decomposable rings. If all outdegrees are positive, the only other possibility is a triple minimum and a fourth direction whose group contains it. Call this fourth direction $a$. Since the four marks generate, $\cyc a=A$. Each of the three inner marks generates the cyclic fibre $H$ and its own edges give a Hamilton tour there. Here $H$ is proper, since the case of four equal subgroups was settled above. The period $m=[A:H]$ is odd, and $ma$ generates $H$. For $|H|\ge19$ apply the odd-period construction of Section~\ref{sec:unit} to the three natural tours. At smaller fibre orders the seven-vertex path and its three fibre tours are constructed there directly. No external sextic theorem is needed here. Two incomparable larger subgroups may contain the same doubly represented minimum, so even a unique sink need not give a generating jump.
+
+Suppose three directions generate the same minimum $H$ and the fourth, $a$, is incomparable. Write $m=[A:H]$, $t=[A:\cyc a]$, $h=|H|=ft$ where $f=|H\cap\cyc a|$. The singleton $a$ has loopless odd quotient. For three distinct projected pairs its sextic decomposes by~\cite{WLK09}. For repeated pairs use the internal odd-order proof of Theorem~\ref{th:collision}. In odd order every lifted count is odd. At even order each quotient tour has odd length and uses only steps odd in $P$, so its voltage is odd in the cyclic root coordinate. Every count is again odd. Thus $t\ge77$ is covered by Theorem~\ref{th:oddwidth}. For the remaining odd $3\le t\le75$, work in the $m$ layers of $H$. Here $m$ is odd since $H$ is a direction subgroup. Frame one inner direction as height one and make it and the exterior Hamiltonian by Lemma~\ref{lem:run} along the $m-1$ uncut exterior interfaces. The odd-count strip and paired attachments touch only the exterior positions $0,\ldots,t-1$ (the two rows at a square are its start and successor). In each of the other two inner directions take a translated two-edge path missing those positions and each other. Lemma~\ref{lem:strip} along the even number $m-1$ of interfaces finishes. Three forbidden starts per forbidden position show that $h>3(t+4)$ suffices.
+
+For $f=1$ the graph is an ordinary product of the exterior cycle and the fibre with its three natural generating tours, so Stong~\cite{Stong91} applies. At odd $f\ge3$ and $h\le3(t+4)$ the test is finite. Normalize in turn each of the three unit jumps in $H$ to $1$, take unsigned distances $1<d<e<h/2$, and minimize the resulting triple. Test translates of $(0,d,2d)$ and $(0,e,2e)$ disjoint in the complement of the first $t$ positions, allowing all three normalizations. Of $9{,}637$ odd-order triples the failures are exactly $(h,d,e)=(3t,t-1,t+1)$ for $t=3,9,\ldots,75$. At $t\ge9$ the three steps modulo $\cyc a$ are $1,-1,1$ on $C_t$, so their undirected orders coincide. At $t=3$ the fibre has order nine with seam $\pm3$, normalized to $+3$. Number the four port sets $012,34,56,78$. In the following rows the digits of each path lie in $C_9$.
+\begin{center}\small
+\begin{tabular}{@{}cllll@{}}\toprule
+Shift & $012$ & $34$ & $56$ & $78$\\\midrule
+3 & 073/184/265 & 386/451027 & 578/612340 & 7642/80531\\
+6 & 056/137/248 & 386270/451 & 578043/612 & 764/810235\\
+6 & 05437/18/26 & 387651/420 & 572/648013 & 704/861235\\\bottomrule
+\end{tabular}
+\end{center}
+Translate each cover by the previous displacement sum. The three displacements sum to $-3$, the first colour permutes its three ports cyclically and the others swap their two ports. Every row covers the sextic edges and is transverse in all colours. Lemma~\ref{lem:insert} extends the seed.
+
+At even order with $|P|=2$ first project away $P$. All four steps have binary coordinate one, so distinct unsigned pairs stay distinct. An ordinary step cannot project to zero. The odd-factor graph has the same containments, so the preceding odd-order triple argument decomposes it. Each resulting tour has odd length and binary voltage one, hence lifts connectedly. For $|P|\ge4$, $4\mid f$. The inequality $(f-3)t\le12$ leaves $f=4$ and $t=3,5,7,9,11$. All $21$ normalized triples allow the two disjoint paths in the arithmetic test. This finishes the triple case.
+
+\paragraph{Singleton minima.}
+At any such root all three projected directions have odd order at least three, and the quotient order is odd. Distinct inverse pairs give the simple sextic of~\cite{WLK09}. For a repetition the construction in Section~\ref{sec:collision} gives three tours using every occurrence. The voltage argument just given makes all three counts odd. Any minimum of index at least $77$ therefore suffices. If all minima have prime index, pairing each of two distinct minima with an unused direction outside its maximal subgroup gives two generating complementary pairs. No other direction can lie in a singleton minimum, so this works with either assignment of the remaining two. If there is a unique minimum and it is a singleton of prime index, every other direction subgroup properly contains that maximal subgroup and hence equals $A$. Put two of these three generators in different pairs and distribute the remaining two marks between them. Each resulting quartic is simple and connected. Their decompositions by Bermond, Favaron and Mah\'eo~\cite{BFM89} partition the octic edges. Thus it suffices to handle composite odd indices below $77$.
+
+For a composite $N$ enumerate all invariant-factor groups $Q$ of order $N$ generated by at most three elements. Enumerate multisets of three nonzero inverse pairs generating $Q$. Minimize signs, order and automorphisms. The latter are obtained by assigning each basis vector an image annihilated by its modulus and retaining generating images. Each record gives three Hamilton vertex orders whose unordered edge multiplicities are exactly those of the three directed-positive Cayley edge lists with orientations forgotten. Bijections between parallel occurrences can therefore be chosen over each endpoint pair. In each tour mark a contiguous run, in either direction, of at least two edges. The end of one run is the start of the next and their concatenation visits each vertex exactly once. These are exactly the hypotheses of Theorem~\ref{th:runs}, independently of the width and of such bijections.
+
+At order nine there are seven cyclic and two plane markings. At order fifteen there are $23$. For example on $C_9$ with steps $1,3,3$ the tours $014782563$, $032854176$, $063471258$ have runs $0365$, $582$, $2174$ respectively. For the other fifteen composite orders omit a tripled generating cycle, which is aligned. The complete counts are
+\begin{center}\small
+\begin{tabular}{@{}r*{8}{r}@{}}\toprule
+$N$ &21&25&27&33&35&39&45&49\\
+Markings&38&39&62&82&84&112&194&129\\\midrule
+$N$&51&55&57&63&65&69&75&\\
+Markings&182&186&224&344&254&320&475&\\\bottomrule
+\end{tabular}
+\end{center}
+The $32$ small records and all $2{,}725$ further marked bases satisfy the stated edge and run tests. Thus every required base lifts at every width, proving Theorem~\ref{mainB}. No enumeration of the octic graphs up to an order ceiling is needed.
+
+\subsection{A complementary bound on direct enumeration}\label{sec:ceiling}
+A switch performed directly on $A$ may join several cosets at once. Controlling how many of the original edges have changed colour makes this construction uniform even when a small quotient has large cyclic fibres.
+
+\begin{lemma}[Two-direction enlargement]\label{lem:enlarge}
+For directions $s_i,s_j$ suppose factor $i$, respectively $j$, has one circuit on each coset of $H_i$, respectively $H_j$, containing its direction. Put $K_i=H_i+\cyc{s_j}$, $K_j=H_j+\cyc{s_i}$. Assume both relative indices are odd. The factors can be enlarged to one circuit per coset of $K_i,K_j$ provided each rectangle used below has a translate by $H_i\cap H_j$ with its twelve direction edges intact.
+\end{lemma}
+\begin{proof}
+Freeze $H_i,H_j$. In each $K_j$-coset number the $H_j$-cosets by step $s_i$. In each $K_i$-coset start at a vertex $u$ with label zero in its $K_j$-coset, translating by $s_i$ to arrange this. For $v=u+2a s_j$, $0\le a<([K_i:H_i]-1)/2$, use the square grid $v+\alpha s_i+\beta s_j$, $0\le\alpha,\beta\le2$. Its three rows are distinct modulo $H_i$ and each row has three distinct vertices. Use a clean translate. The two switches join successive $i$-rows. The three helper $j$-paths have labels $0,1,2$ if its index is greater than one. On their first use either side joins those three separate circuits, and on later uses the preserving side of Lemma~\ref{lem:strip} works. At index one use that side throughout. Interchange the directions to finish each $K_j$-coset, starting at label two when its first three circuits have already been joined and at zero otherwise. The three helper paths now lie in one $K_i$ circuit. This gives the asserted invariant.
+\end{proof}
+
+Two subsidiary placement bounds explain the numerical ceiling. On any odd-count base, after constructing the first ring on all columns, at most $t_1+1$ starts in each column are used. A triple of columns for a satellite with $t$ circuits needs an interval of $t-1$ unused starts on all three, in its own frame. Each damaged start excludes at most $t-1$ phases. Hence
+\[
+ w>3(t_1+1)(t_2-1),\qquad w>3(t_1+t_2)(t_3-1)
+\]
+suffice (primitive colours can be peeled). At odd $N\ge17$, if both smaller counts satisfy $3t_j<w$, one triple can be chosen for each satellite away from the initial root triple and the other satellite. Each has at least $N-9\ge8$ candidate starts. Cutting the first order at a forbidden vertex and greedily taking earliest disjoint triples gives three. If a triple of the other order meets all three, its vertices lie among their nine positions, which contain at most seven consecutive-triple starts. On the root outside its initial three columns use the paired $p-1,p$ extension, so damage is in at most two consecutive starts per column. This excludes at most $3t_j$ phases.
+
+For odd $N\ge33$ and $w\ge409$ a placement allowing changes of satellite triple works for every odd count. If all counts are one there is nothing to join. Otherwise choose a nonprimitive order as root. Choose disjoint primary triples $P_1,P_2,P_3$ in their respective orders. Start the root on $P_1$ and divide its remaining columns into two-interface rectangles $R=(2,3,4),(4,5,6),\ldots$ in root order starting at zero. When $R$ meets $P_j$ choose a reserve triple in order $j$ avoiding $R,P_1$ and the other primary. If both reserves are needed, each has at least $N-24\ge9$ candidate starts (the forbidden set then has size at most eight). The preceding three-disjoint-triples argument makes them disjoint. If one is needed, $N-27>0$ suffices.
+
+Use satellite links in pairs $(k,k+1)$ for even $k$. Mark both possible root starts at all three columns of a rectangle, choosing its phase before its side. Move any satellite pair hit on its primary to that rectangle's reserve in its transported frame. Transport is unique modulo $t_j$. Choose a fixed lift of the residue-coordinate origin for each triple. In a specified reserve column one contact can require only a translate of an interval of four starts (allowing the two possible positions within a link pair). Impose disjointness of root marks from other root marks and reservations, and of reservations belonging to opposite colours. Within one rectangle this holds by the choice of reserves.
+
+Order rectangles by decreasing number $k=k_2+k_3\le3$ of contacts on $P_2,P_3$. Each primary has at most six contact incidences altogether. Two reserve intervals exclude at most $3(4+4-1)=21$ phases per opposite contact. Root against older reserves costs at most $5[(6-k_2)(3-k_3)+(6-k_3)(3-k_2)]$. Reserves against older roots cost at most $30k$, since three columns meet at most six root rectangles with incidence. Root against root costs at most six. With the opposite contact contribution $21[k_2(6-k_3)+k_3(6-k_2)]$ the maxima for $k=0,1,2$ are $186,297,408$. At $k=3$ at most one earlier rectangle is present because three rectangles use at least seven distinct columns. The four charges are then at most $189,45,45,6$. Thus phases exist. Build the root adaptively, then process the two satellites' link pairs in order. A pair hit more than once may use any of its assigned reserves. Different pairs of the same colour have disjoint vertical residues, and at a shared boundary using a previously switched exterior strand would close a proper circuit in the six-terminal test. This proves the placement bound.
+
+\begin{proposition}[Direct order bounds]\label{prop:ceiling}
+With singleton minima and all four direction indices odd, the direct octic instances left by the enlargement and placement bounds have $|A|\le15{,}552$, and for odd circulants $|A|\le5{,}049$. This reduction may be used independently of the $2{,}725$ marked bases.
+\end{proposition}
+\begin{proof}
+Put $d_i=[A:H_{s_i}]$, $D=\max d_i$, $S_0=\sum(d_i-1)$. Pair the directions into two groups $H,J$ of indices $p,q$. Build both factors in each coset of each pair group first. If the relative direction indices in a $p$-pair are $r,t$, orient them so $r>1$ when exactly one is one. The open ring construction uses
+\[
+ M_p=p\begin{cases}\max(r,t)-1,&\min(r,t)=1,\\r+t-4,&r,t>1.\end{cases}
+\]
+Indeed for $r,t>1$ the initial strip costs $t-1$ switches and the remaining $r-3$ each cost one. Perform the four cross-pair enlargements so every final subgroup contains every direction. Each two-switch rectangle decreases the total circuit count by at least two. At most $S_0$ switches occur. Every missing original edge forbids at most one translate when both indices are active, since all grid starts are in distinct intersection cosets. With just one active index at most three starts per coset occur, and the intersection also contains an original cyclic direction group. Since $|H\cap J|=|A|/(pq)$, a sufficient bound is
+\[
+                 |A|>4S_0\max\{pq,3\min(D,pq)\}.
+\]
+Set $L=\min(M_p,M_q)$, $U=\max(M_p,M_q)$, $T=2(p+q)-6$ when $(p,q)\ne(1,1)$ (the latter case is immediate). Before a needed rectangle at least six circuits remain, so at most $T$ cross-pair switches have occurred. Each first-round switch damaged two edges of the relevant cross colours. For one active index at most two expanding-edge and three helper-edge starts per row can forbid translations. A cross switch costs at most ten exclusions in this count. Thus a second sufficient strict lower bound on $|A|$ is
+\[
+              \max\big\{pq[2(L+U)+4T],\
+                    \min(D,pq)[4L+6U+10T]\big\}.                 \tag{1}\label{eq:charge}
+\]
+Each pair index is at most $D/3$ because either a relative index is at least three or the two equal subgroups properly contain a singleton minimum. Above $4{,}350$ the bound $D\le75$ puts each minimal-root width at least $58$. Theorem~\ref{th:oddwidth} now gives $D\le37$ for any survivor. At a prime minimum pair that root with an outsider to get $p=1$. Maximize the costs over odd multiples of $p,q$ up to $37$ to obtain from \eqref{eq:charge} the bound $7{,}568$. The $32$ markings settle indices $9,15$. At $33,35$ the $409$ placement bound gives order at most $35\cdot408$. Beyond it only composite minima $21,25,27$ remain, hence $D\le27$. For $p=1,3,5,7,9$ the corresponding maximum costs are $50,42,30,14,18$ by the displayed formula for $M_p$. The maximum of \eqref{eq:charge} is $15{,}552$ at $p=q=9$.
+
+For odd cyclic $A$, enumerate sorted quadruples of odd indices in $[3,75]$ of overall gcd one. Maximal entries under divisibility are singleton minima. Require one composite maximum, omit maxima $9,15$, and omit a partition with both pair gcds one. For each remaining partition use its two gcds as $p,q$ and take both bounds above. Enumerate odd multiples $n$ of the index lcm up to the least bound, with $n>16$, $n/d_i\ge3$ and each index multiplicity at most $\varphi(n/d_i)/2$. Apply the three width thresholds at each maximal index. At any index coprime to the other three, its exterior natural orders have the other indices as counts, so use both subsidiary small-count tests above. The finite arithmetic gives $815$ divisor tuples and $1{,}818$ order/tuple pairs, largest $5{,}049$ at $(11,11,27,33)$. These are order bounds before choosing actual jumps.
+\end{proof}
+
+\section{Even-width rotation bundles}\label{sec:evenwidth}
+Let $q$ be the number of even $t_j$. We first dispose of three small widths for every $q$, then give bounds independent of the width.
+
+\begin{theorem}[Two capped cuts]\label{th:compact}
+For even $w\ge4$ and $N\ge13$, the nonaligned cases reduce to $42(w^3+8)$ finite capped graphs, allowing refinements of the four gap lengths. At $w=4,6,8$ every bundle decomposes.
+\end{theorem}
+\begin{proof}
+Choose as root one of two distinct undirected orders and as first cut an edge nonadjacent in the root order. Its two endpoints and their root neighbours meet at most twelve edges of the third cycle. Choose a cut missing them. The cuts are disjoint, no ends of different cuts are adjacent and at most one cut joins adjacent columns. Aligned orders have already been covered by Theorem~\ref{th:runs}.
+
+Cap both uncut satellite paths by complementary transported alternating matchings. The residual quartic has a full root cycle of matchings, two cut matchings as chords, a single alternating matching at each terminal and intact height cycles elsewhere. Gauge the root straight except for seam $s_0$. Orient the chords from lower to higher terminal index and call their shifts $s_1,s_2$. If the corresponding total satellite voltage has parity $\epsilon_j$, the remaining matching parity satisfies
+\[
+                  b_{\rm end}=b_{\rm start}+1+s_j+\epsilon_j\pmod2 .
+\]
+This follows by transporting along the uncut path. The starting parities are free. Compress gaps of length one to one, longer even gaps to two and longer odd gaps to three. Require a mixed residual interface in each compressed gap of length at least two. Lemma~\ref{lem:insert} restores all larger gaps, and the extracted tours follow their actual base orders.
+
+There are three pairings and four circular gap lengths in $\{1,2,3\}$. Keep at most one unit gap and only between chord partners. Minimizing under the eight symmetries gives fifteen layouts without a unit gap and six with one. Height reflection identifies $(s_0,s_1,s_2)$ with its negative, with eight fixed triples. With four choices of voltage parities this gives $21\cdot4(w^3+8)/2$. At width six the layout $(1,2,2,2)$ with adjacent chords $01,23$, shifts $(1,0,0)$ or $(3,0,0)$ and parity bits $(1,1)$ is treated by a finer compression. Among the last three even gaps let $S'$ be those originally longer than two. It is nonempty since the empty case has $N=7$. Compress the gaps of $S'$ to four and request mixed cuts only there. The seven nonempty subsets for each shift give fourteen certificates in place of two. Exact edge-colour and mixed-interface checks give $3{,}024$, $9{,}420$ and $21{,}840$ records, totalling $34{,}284$. They retain parallel edge occurrences.
+\end{proof}
+
+\begin{theorem}[Even component counts]\label{th:evenwidth}
+For $q=1$ every even $w\ge4$ works when $N\ge256$. For $q=2$ it suffices that $w\ge28$ and $N\ge65$. For $q=3$ it suffices that $w\ge20$ at even $N\ge65$, or $w\ge24$ at odd $N\ge199$. In particular $w\ge28$ even and $N\ge199$ admit every count pattern.
+\end{theorem}
+\begin{proof}
+Cut an even-count order at its seam, straighten its open path and cap with complementary matchings $M_b=\{(h,h+1):h\equiv b\bmod2\}$ and $M_{1-b}$. The cap makes one Hamilton cycle. Its unused seam and remaining height edges make one fibre-colour circuit on the end columns, since the total voltage is even. Their surviving height edges run in the same direction. Starting with frontier $M_b$, follow the four affected ends (row indices modulo $w$). An opening at $p\equiv1-b\pmod2$ and its matched closing act by
+\[
+ \begin{aligned}
+ ((p-1,p),(p+1,p+2))
+   &\xrightarrow{\ p\ } ((p,p+1),(p-1,p+2))\\
+   &\xrightarrow{\ p+1\ } ((p-1,p),(p+1,p+2)).
+ \end{aligned}
+\]
+At the opening the cap joins ends of two different paths. At the closing, $p+1$ and $p+2$ again belong to different paths, with partners $p$ and $p-1$. Joining them reconnects those partners and leaves a new cap at $(p+1,p+2)$. Neither operation closes an internal circuit. The four rows are distinct even at $w=4$, and intervening operations on disjoint row supports preserve these pairings.
+
+Take an even colour as root and number its columns $0,\ldots,N-1$. When $q=1$ and $N$ is odd, first join a pair of columns away from the root ends by one square on the wrap link $(t-1,0)$ of an odd satellite. It can be traced last in that exterior colour, since those two residue circuits are codirected after the path of $t-1$ links has merged (also at $t=1$). Contract the root cap and omit the last root path edge. For each additional fused pair $a<b$ replace the outgoing path edge of $a$ by its forward chord. This gives a tree because every vertex points to a higher index until reaching the end. Equivalently first identify the root ends and use the path ending at $N-2$. Contract the chords. Each retained root edge now joins two fibre components, and there are evenly many such edges.
+
+For $q=1,w\ge24$, reserve even pieces of odd satellite links of length at most $\ell=2\lfloor(w-8)/8\rfloor$ on disjoint triples, avoiding both root ends and the optional fused pair. Each satellite needs at most seven triples since $t_j\le w/2$. Before the last greedy choice at most $4+13\cdot3=43$ columns are forbidden, eliminating at most $129$ starts. Thus $N\ge199$ suffices. At successive pairs of retained root interfaces use $p,p+1$ of the restoring parities. Each of four endpoint incidences costs at most $\ell/2$ choices of $p$ through protected edges, or one for optional damage at an endpoint without a piece. Thus $2\ell<w/2$ suffices. Consecutive restored pairs use opposite parities at shared columns. Finish each piece by the preserving strip in Lemma~\ref{lem:strip}. This also gives the required improvement for $q=1$ in the final rectangle. At $w<24$ and $N\ge256$ choose instead a disjoint satellite edge for each residue link and the optional extra edge, at most $w-1$ edges. Keep them away from the root ends. In a satellite matching previous endpoints remove at most $2+2(w-2)$ choices. These squares make the tree chords, with the extra square if needed. Each pair of root switches excludes at most four heights of the required parity, sufficient at $w\ge10$. At $w=6$ separate different satellite-end pairs also by their root neighbours. At most two starts per restoring pair are then forbidden. At $w=4,8$ both odd counts are primitive and peel.
+
+For $q=2,3$, cap the other even colours as well. A single height pair may cease to work because a satellite cap prescribes the parity at each incident root switch, and two consecutive prescribed parities may agree. We use a balanced sequence of openings and closings. Several pairs can remain open at once if their four-row supports are disjoint.
+
+Keep each nonroot cut outside $0,\ldots,5$ and $N-8,\ldots,N-1$. Choose the cuts so that endpoints belonging to different pairs are nonadjacent on the root. The fourteen buffered vertices and at most six vertices around an earlier pair meet fewer than all the edges of another Hamilton order at $N\ge65$. For $q=2$, when $N-q-1$ is odd add the odd-satellite wrap square on another such separated pair. Form the tree as above. For $q=3$ at odd $N$ add one omitted root interface joining vertices of the \emph{same} tree sign, after contracting fused pairs and alternating signs along the tree. This interface must meet at most one nonroot cap endpoint. Its existence is proved below. There are then evenly many operations in all cases.
+
+A nonroot cap prescribes at most three parities on tree edges (the earlier outgoing edge was omitted). A path edge parallel to an adjacent cap is also the omitted edge. Thus there are at most three prescriptions at $q=2$, six at $q=3$ with even $N$, and seven with the extra interface. Flip each satellite cap, which reverses its two endpoint parities, to balance the numbers $o,c$ of prescribed openings and closings. Each cap's imbalance has modulus at most four. Choosing opposite signs makes the combined imbalance at most four, hence $\max(o,c)\le5$. At even $N$ with $q=3$ each cap contributes at most three, giving $\max(o,c)\le4$. Choose the root cap so that the first operation opens at odd height and the last closes at even height if it reaches the root end.
+
+The first five and last six operation positions are free of satellite prescriptions. Let $d$ be minus the least prefix sum of the prescribed signs, counting the empty prefix. Place $d\le c$ openings first. Until the last six positions obey the prescriptions and alternate opening and closing on the remaining free positions, starting with opening. The heights of this word are between $0$ and $\max(o,c)+1$, because the range of prescribed prefix sums is at most $\max(o,c)$. The final six positions begin at height $H\le o+1\le6$, of the required parity. Close $H$ times and append alternating pairs. To each matched pair assign an opening at $p$ odd and a closing at $p+1$. Reserve the four rows $p-1,\ldots,p+2$ while it is active. Disjoint active supports commute, and consecutive operations of two never simultaneously active pairs have opposite parities. Each closing restores its frontier, and the opposite final cap closes one circuit.
+
+At $q=3$ assign $p=4i+1$ at depth $i+1$. Five or six depths require respectively $20$ or $24$ rows. At $q=2$ the odd satellite uses even pieces of length at most $\ell=2\max(1,\lfloor w/24\rfloor)$. The bound of eleven triples follows from at most $22$ links below width $48$ and at most $12d+10\le22d$ links for $w=24d+u\ge48$, $0\le u\le22$. A partition into triples loses at most six to fused endpoints. At most three supports are already active (there are at most three prescribed signs), costing nine opening choices. Four endpoint incidences of the new pair cost at most $2\ell$ further choices. An optional square replaces a protected interval at its end. Since $w/2>9+2\ell$ for every even $w\ge28$, all pairs can be placed. For the fibre trace, commute the extra equal-sign switch to the end. The scheduled switches replace distinct physical edges, so their final edge assignments are independent of the order of tracing. First the tree squares merge the fibre circuits into one. Orient it according to the alternating tree signs. The two surviving height edges at the extra interface have the same sign, hence are codirected. Switching them preserves that circuit. The root trace still uses the balanced frontier order above. Absorb the odd pieces as before.
+
+It remains to find the extra interface for $q=3$ and odd $N\ge199$. If one satellite chord joins adjacent root columns and the other is nonadjacent, delete the two root edges parallel to the adjacent satellite and root caps. On contracting the caps the root gives a closed walk of odd length $N-2$, hence an equal-sign edge. If both satellite chords are nonadjacent and one has odd distance on the uncut root path, contracting only the root cap makes an even circuit of length $N-1$. Its alternating signs would be opposite at the two identified ends of the odd chord. Either test gives an omitted equal-sign edge, meeting at most one satellite end. The last path edge is allowed and has the required closing parity.
+
+If two orders share a root edge, fix such an adjacent cut. If the third order has at least nine nonadjacent edges, one misses the adjacent edge and its root neighbours. Otherwise it has at least $N-8$ adjacent edges. Choose a nonadjacent edge of the first satellite if possible and a remote adjacent edge of the third, or, when the first satellite coincides with the root, start from a nonadjacent edge of the third. Three coincident orders were treated in Theorem~\ref{th:runs}. Four marked ends leave a gap of at least fourteen unmarked vertices for the two buffers and seam. If instead the orders are pairwise edge-disjoint, an edge of one has an even arc in a proposed root. If this arc has length at least sixteen, put the seam inside it with its ends clear of the buffers (the two required distances across the seam total fifteen). The uncut distance is odd. Choose the third cut clear of the buffers and the first pair and neighbours. If no ordered pair permits this, each edge in either order has an even signed displacement of absolute value at most fourteen in the other. Express a single root edge by at most fourteen steps in the second order. Their signed root displacements sum to an even number congruent to one modulo $N$ of absolute value at most $196$. At odd $N\ge199$ its absolute value must be at least $N-1$, a contradiction. This completes the proof, using Theorem~\ref{th:oddwidth} when $q=0$.
+\end{proof}
+
+\begin{proposition}[Small bases and negative markings]\label{prop:small}
+Every positive zero-outdegree quotient of order ten lifts at every even width. Of the $59$ nonaligned, positive marked sextic presentations specified below at orders $9$--$12$, exactly $39$ admit three odd spanning runs of length at least three, on a path for even order or a cycle for odd order.
+\end{proposition}
+\begin{proof}
+Choose directions in descending order of element orders and use the relations
+\[
+ hx=0,\quad ky=bx,\quad lz=cx+dy,\quad hkl=N,\quad
+ 0\le b,c<h,\quad 0\le d<k.
+\]
+Writing $D=\gcd(k,d)$ gives $o_y=kh/\gcd(h,b)$ and
+$o_z=l(k/D)h/\gcd(h,(k/D)c+(d/D)b)$. Keep $h\ge o_y\ge o_z\ge3$. Sign $y$ so $b\le h/2$. For $z$ choose the smaller signed pair $(d,c)$ in normalized coordinates. If $k=l=1$ and $o_y=o_z$ keep $b\le c$. These choices cover all presentations, possibly with isomorphic repetitions. Omit the tripled generating cycle and the negative quartic-width collisions of Theorem~\ref{th:collision}. The positive and negative counts by order are $(3,11),(9,0),(8,6),(19,3)$. The $39$ witnesses are checked as in Section~\ref{sec:odd} with the appropriate closed or open spanning condition. Theorem~\ref{th:runs} applies for all count patterns.
+
+For the twenty negative records enumerate every Hamilton vertex tour from zero, retaining one orientation. Enumerate all nondecreasing triples of their edge sets, with repetitions, adding to the full edge multiplicity vector. Test every ordering, start, orientation and permitted odd run composition of $N$ or $N-1$. Parallel occurrences can be assigned bijectively. For $C_9(1,1,2)$ there are $41$ tours and ten feasible triples, none supporting three length-three runs on a spanning cycle. For $C_{12}(1,5,3)=K_{6,6}$ all spanning paths are equivalent under independent permutations of the parts and their interchange. Fix $0,1,\ldots,11$. For each placement of the long run in $(3,3,5)$, none of the $43{,}200$ unoriented tours contains its five edges and avoids the six assigned to the other runs. The stored zero for this case flags this spanning-path symmetry test. It does not count Hamilton decompositions of $K_{6,6}$. The obstruction concerns the prescribed marking. These bases have Hamilton decompositions.
+\end{proof}
+
+\section{Subgroup joins and positive outdegrees}\label{sec:shapes}
+Assume all four outdegrees are positive. Every sink of the condensation has at least two members. If some direction reaches all four we call this Shape~1. Otherwise two sinks must be disjoint mutual pairs (Shape~2), or a unique sink must be a mutual pair with two incomparable singleton sources (Shape~3). Indeed any other arrangement of the remaining vertices gives a source reaching all four. Write $A_2$ for the Sylow $2$-subgroup and call $\dim_{\F_2}(A/2A)$ the binary rank.
+
+\begin{lemma}[Index-two subgroup join]\label{lem:join}
+Suppose the two pairs in a partition generate distinct index-two subgroups $H,J$. Set $T=H\cap J$. In either pair with just one crossing step (outside $T$), require the other step to have cyclic subgroup of index greater than two in that pair group. Then the octic graph decomposes.
+\end{lemma}
+\begin{proof}
+Decompose the quartic in $H$. We need some crossing direction $s$ whose positive edges from one fixed coset of $T$ have both colours. With only $s$ crossing, monochromatic starting cosets would have opposite colours since both tours cross. Then each tour could reach only two cosets of the other direction's subgroup, contrary to the index hypothesis. When both directions cross, their Cayley graph on $H$ is bipartite with parts the two cosets of $T$. It is simple and quartic because the original simple graph has two distinct non-involutory directions here. Thus the four signed translation matchings from $T$ are distinct. By Thomason~\cite[Corollary~2.2(iii)]{Thomason}, a Hamilton-decomposable simple $4$-regular graph on at least three vertices has at least four unordered Hamilton decompositions, counting partitions of its physical edge set into two unlabelled Hamilton cycles. There are only three unordered partitions of four whole matchings into pairs. If $T$ is noncyclic, none can work. Alternating the matchings of signed steps $u,v$ acts on $T$ by $u-v$, so a component meets $T$ in just one coset of $\cyc{u-v}$. In all cases some decomposition mixes a matching. A negative matching is positive from the opposite side. This is the sole use of Thomason's multiplicity theorem.
+
+Translate the two decompositions independently to make $T$ their mixed start coset, with steps $s\in H,t\in J$. Copy the $H$-colours to $t+H$ and the $J$-colours to $s+J$. At $x\in T$ the opposite-edge colours of the $s,t$ square give a pair of bits. Both coordinate projections are surjective, so the set of pairs contains opposite corners of the two-by-two array. These two squares are vertex-disjoint since their four offsets belong to the four distinct cosets of $T$. Switching them joins the two coset circuits of each colour exactly once.
+\end{proof}
+
+\paragraph{Two compatible rings.}
+For a sink pair $c,d$, put $B=\cyc{c,d}$, $J=\cyc{a,b}$. Suppose the exterior quartic on $Q=A/B$ has two labelled Hamilton cycles with voltages $v_1,v_2\in B$. If $\cyc{c,v_1}=\cyc{d,v_2}=B$, each assigned cycle lifts to a Hamilton cycle in $A/\cyc c$ or $A/\cyc d$ respectively. Together with its inner direction it gives a quartic rotation ring upstairs. The rings partition all edges. If $c,d$ generate the same cyclic subgroup, every fibre translation preserves both natural cycles. The exterior projections have order at least three since the pair is a sink. This covers equal pairs.
+
+If $B=\cyc c$ and $\cyc d=K=2B$ is proper, only the voltage assigned to $d$ needs to escape $K$. In fixed frames for the double cover $A/K\to A/B$, a shift bit does not depend on orientation. Summing the bits on all labelled occurrences telescopes the frame terms in each of the two natural directions, so $v_1+v_2=|Q|(a+b)\bmod K$. In particular a nonzero bit suffices. For an incomparable mutual pair the intersection is $K=2B=\cyc{2c}=\cyc{2d}$, with $B/K=C_2^2$. If $J\cap B\subseteq K$, all exterior transports can be chosen in $K$ using representatives in $J$. In the doubled quotient square on $B/K$ use the same perimeter for both tours. In the first take $+c,+c$ on the two $c$ sides and $+d,-d$ on the other sides. In the second take the complementary occurrences. The voltages are $\pm2c$, so their lifts span $B$, and $K$ acts by rotations on both. The exterior projections are ordinary since $2a$ or $2b$ in $B$ would lie in $K$ and give an arrow out of the sink. The exterior quartic is simple or a doubled cycle and gives two compatible rings.
+
+\subsection{One direction reaching all four}
+Adjoining a child in a directed out-tree costs a factor at most two. Thus $A/\cyc a$ has order $1,2,4,8$. Index one is Theorem~\ref{mainC}. For the other indices the complete marked table is below. Digits are elements written in mixed-radix coordinates, first coordinate fastest. Repetitions retain their distinct occurrences.
+\begin{center}\small
+\begin{tabular}{@{}ll@{\qquad}ll@{}}\toprule
+$Q$& Projected triples &$Q$&Projected triples\\\midrule
+$C_2$&001, 011, 111& $C_8$&124\\
+$C_4$&012, 112, 122& $C_2\oplus C_4$&124, 234\\
+$C_2^2$&012, 112, 123& $C_2^3$&124\\\bottomrule
+\end{tabular}
+\end{center}
+To verify necessity enumerate nondecreasing signed triples, allowing zero, which generate $Q$. Take the least triple under signs and automorphisms. Starting at $0$ in $(0,q_1,q_2,q_3)$, repeat three times the addition of every index $j$ whose double belongs to a reached cyclic group. These finite loops give exactly the table. To realize each triple put $G=Q\oplus C_{11}$ with steps $(0,1),(q_1,2),(q_2,3),(q_3,4)$. Their cyclic groups contain the full odd factor, so reaching lifts and all four outdegrees are positive. Each record supplies four verified tours with nonzero integer vectors $u_i$ of signed step counts. For any prime $p>|G|$ lift the four steps to $G\oplus C_p$ using coordinates $\lambda_j$. Exclude the four hyperplanes $\lambda_j=0$ and the four $u_i\cdot\lambda=0$. Each is proper since $0<\|u_i\|_\infty\le |G|$. There are at least $p^4-8p^3$ choices. Every tour has generating voltage, and every enlarged cyclic subgroup is its original subgroup times $C_p$. Thus all thirteen types support infinite prime-lift families with the same indices and arrows.
+
+\subsection{Two mutual pairs}
+Let their groups be $P,S'$ and $T_0=P\cap S'$. Each pair has cyclic odd part generated by either mark. In a strictly nested pair the smaller cyclic subgroup is twice the larger, since the directions are mutual. In an incomparable pair the cyclic subgroups have index two over their common doubles. Its $2$-part is $C_{2^k}\oplus C_2$, since subtracting an odd multiple of one mark from the other on that part yields an independent involution. Every cross pair contains $2A$. Thus its exact index is $2$ to the codimension of its span in $E_2=A/2A$. Complementary cross spans both full give a quartic split, and two hyperplanes give distinct index-two groups. In the latter case if just one step crosses and the other has index at most two in its pair group, it contains the double of the crossing step, an arrow between the two separate sinks. Lemma~\ref{lem:join} therefore applies.
+
+In rank one each cross pair containing a generator of $A_2$ is full. If at least two directions generate $A_2$, distribute two such directions between complementary cross pairs. Otherwise take the wholly even pair as sink $P$. It is cyclic. For the strictly nested case set $K=2P$. The outside marks have opposite parity in $A_2$ and the $2$-part of $[A:P]$ is $[A_2:P_2]$. Hence $[A:P](a+b)\in P\setminus K$, and the preceding voltage criterion applies. This includes every even-order Shape~2 circulant.
+
+The addition map gives
+\[
+ E_2=((P/2P)\oplus(S'/2S'))/W,\qquad
+ W=\{(z+2P,-z+2S'):z\in T_0\}.
+\]
+If $T_0\subseteq2P$ with $P$ incomparable, the common-rotation construction above finishes. Equal pairs are already covered. Rank four forces both pairs incomparable and $W=0$. In rank three, a nested and an incomparable pair also force $W=0$. For two incomparable pairs $W$ is a line. Unless one containment already applies, its two projections are both nonzero. The two binary planes thus embed and meet in a line. At most one cross equality of the marked basis vectors can occur. A complementary partition avoiding it gives two hyperplanes. For two nested pairs only ranks one and two can occur. In rank two their larger marks are independent and the smaller ones vanish. Pair each larger mark with the smaller in the other pair to give two hyperplanes.
+
+At rank two, if both images are lines they are distinct. On either line the pair has entries $(x,0)$ or $(x,x)$. Two repeats give two spanning pairs, two zeros give two hyperplanes, and the other case is $(u,0)\mid(v,v)$. If both images are planes, match their bases avoiding equal vectors. If one image is a plane, its group $S'$ has $S'_2=A_2$ by generation modulo two. A zero other image gives $T_0\subseteq2S'$. Otherwise it is a line $z$, with the full pair a basis $u,v$. For $(z,0)$ an axis gives two hyperplanes, leaving $z=u+v$. For $(z,z)$ the diagonal gives two spanning pairs. An axis cannot occur. Indeed a repeated nonzero image requires a proper noncyclic $2$-subgroup of $C_{2^k}\oplus C_2$. At $k=1$ there is none. For $k>1$ any element odd in the high coordinate generates an index-two cyclic subgroup, so a proper noncyclic subgroup contains none. Both full marks have maximal order and odd high coordinate, leaving only the diagonal. This proves part~2 of Theorem~\ref{mainD}.
+
+A further compatible pair of fibre cycles is available as follows. Put $l=c-\eta d$, $\eta=\pm1$, $L=\cyc l$, $q'=[B:L]\ge2$, $q'c=kl$. If $J\cap B\subseteq L$, the exterior quotient decomposes, and some $0\le j\le q'$ satisfies
+\[
+   \gcd(|L|,k-j)=\gcd(|L|,k-q'+j)=1,
+\]
+take the $\eta d$ matching at exactly $j$ of the $q'$ interfaces over $B/L$, and $c$ elsewhere. Interchange these choices for the other tour. Their voltages are $(k-j)l,(k-q'+j)l$, generators of $L$. Translations by $L$ rotate both lifts. For example let $A=C_{2^s}\oplus C_{2^t}$, $s\ge4,t\ge2$, with standard generators $p,c$, and marks $p,2p,c,c+\tau$ where $\tau=2^{s-1}p$. Here $B=\cyc{c,\tau}$, $L=\cyc\tau$, $q'=2^t$, $k=0$, $j=1$. The exterior quotient has jumps $1,2$ on $C_{2^{s-1}}$. This proves closure of these presentations at every indicated exponent.
+
+\subsection{Two sources pointing into a mutual sink}
+Suppose $B=\cyc{c,d}$ is a proper mutual sink and $N=[A:B]$ is odd. The inclusion identifies $B/2B$ with $A/2A$ since $B_2=A_2$. Write $\pi:A\to B/2B$ for the quotient followed by this identification. Neither exterior mark is in $B$, since its double would be in $2B$ and give a reverse arrow. The exterior quartic is ordinary, either simple or a doubled generating cycle. In every Hamilton decomposition of it the unordered pair of voltage residues is
+\[
+                             \{\pi(a),\pi(b)\}.
+\]
+Indeed each tour has odd length, using one of the two directions an odd number of times and the other evenly. The two tours together use $N$ edges of the first direction, so exactly one uses it oddly. Signs disappear modulo two. For a nested unequal sink it suffices that one voltage be nonzero. For an incomparable sink the two-ring assignment succeeds exactly when the voltage assigned to $c$ has second bit one and that assigned to $d$ first bit one, in the $(c,d)$ coordinates on $B/2B$. The necessity here concerns this assignment.
+
+Even at odd quotient order, both attainable voltages may miss the required bit. On $C_8\oplus C_p^2$ take
+\[
+ c=(1,0,0),\quad d=(2,0,0),\quad
+ a=(2,1,0),\quad b=(2,0,1),\qquad p\text{ an odd prime}.
+\]
+Both sources are needed to span the odd part and $J\cap B=2B$. No exterior tour can supply an odd voltage to the smaller sink. Retaining the smaller subgroup as the new root keeps one extra binary coordinate in the base, where it becomes a doubled matching that can be traversed transversely.
+
+\begin{proposition}[Rectangular re-rooting]\label{prop:grid}
+Suppose $B=\cyc c$, $D=\cyc d=2B$ is proper, and $A/B=\cyc{\bar a}\oplus\cyc{\bar b}$ with orders $r,s\ge3$. The sextic quotient by $D$ has three Hamilton factors. The original graph is therefore a rotation bundle of width $|D|$ and base size $2rs$. In particular $|D|\in\{4,6,8\}$ suffices for a Hamilton decomposition.
+\end{proposition}
+\begin{proof}
+Modulo $D$, $x=\bar c$ gives two occurrences of a rung. Write $ra=\alpha x,sb=\beta x$, $\alpha,\beta\in\{0,1\}$. Representatives $ia+jb+kx$ have $0\le i<r$, $0\le j<s$, $k=0,1$. Straight coordinate matchings have binary twists $\alpha,\beta$ at their seams. Mark the planes $i=0,j=0$. Require each monochromatic component in a plane to connect exactly one incoming normal stub to one outgoing normal stub. At their intersection assign the two rung copies to colours $0,1$, each connecting an incoming to an outgoing first-axis strand. The two second-axis strands there pass straight through in colour 2.
+
+For $r,s\in\{3,4\}$ minimize the unordered pair of parity-and-twist types, giving $\binom52=10$ cases. Ten checked edge words give the three tours, the two transverse planes and these intersection incidences. Reflect the first plane into forward, reversed, forward copies as in Lemma~\ref{lem:insert}. Its port pairing is unchanged. In the second plane the first-axis passage in colours $0,1$ becomes a longer path with the same ends, while colour 2 gets isolated incoming-to-outgoing second-axis strands. Thus the second plane remains transverse. Repeat the first extension as often as required, then extend the second. Original seam twists stay on the original outgoing matchings. When just one period is even and both twists are one, the certified first extension is in the even coordinate. The resulting tours use all physical occurrences, so quotienting at $d$ gives the stated bundle. Theorem~\ref{th:compact} applies since $2rs\ge18$. In the displayed $C_8\oplus C_p^2$ family $|D|=4$, $r=s=p$, $\alpha=\beta=0$. This proves closure for every odd prime.
+\end{proof}
+
+\section{Exceptional roots and the remaining boundary}\label{sec:limits}
+A root of zero outdegree has three ordinary quotient pairs. Theorem~\ref{th:collision} identifies exactly when this particular root fails to supply a sextic decomposition.
+
+\begin{proposition}[Normal form and a second root]\label{prop:negative}
+For an exceptional zero-outdegree root there are signed choices with
+\[
+ wa=0,\quad 4b=ua,\quad c=b+va,\quad Md=rb+za,\qquad
+ M\ge3,\quad 0\le r<4,\quad M\not\equiv r\pmod2 ,
+\]
+where $w=|a|\ge3$, $0\le u,z<w$, $1\le v<w$. The order is $4wM$. Four zero-outdegree roots cannot all be exceptional. If $r=0$, $M$ is odd and $\gcd(w,z)=2$, the graph decomposes when $v$ is odd. When $v$ is even the sextic quotient at $d$ is negative.
+\end{proposition}
+\begin{proof}
+The repeated images modulo $a$ can be signed to agree. They have order four, and $d$ has order $M$ modulo $H=\cyc{a,b}$. This gives the relations, with unique representatives $ia+jb+kd$ in ranges $w,4,M$. Conversely these ranges in the successive cyclic extensions give the claimed order and ensure distinct ordinary pairs, since $v\ne0$ separates the two lifts and the common image has order four. If $b$ is another exceptional root then, modulo $b$, $d$ is outside the image of $H$ and cannot be the repeated mark. Thus $a$ and $c$ agree up to sign modulo $b$ and any two of $a,b,c$ generate $H$ (for $b,c$ the signed equality modulo $b$ supplies $a$). Modulo $d$ any two therefore generate the quotient. A repeated mark in a negative quotient generates a subgroup of index at least three, so $d$ cannot also be exceptional.
+
+Under the extra hypotheses $\cyc d\cap H=\cyc{za}=\cyc{2a}$, $W=|d|=Mw/2$ and $[A:\cyc d]=8$. Use representatives $ia+jb$, $i=0,1$, $0\le j<4$. The three steps $a,b,c$ have increments $(\delta,e)=(1,0),(0,1),(v,1)$. Set $T=i+\delta+\lfloor(j+e)/4\rfloor u$. The new coordinates are $T\bmod2,(j+e)\bmod4$ with residual coefficient $\lfloor T/2\rfloor$ in units of $2a$. For odd $v$ both the projected edges and the parities of these coefficients depend only on $(u,v)\bmod4$. On each of the eight marked quotients the three runs of lengths $2,2,3$ form a spanning path. The signed coefficient sums around the three complete quotient tours have parities $(1,1,0)$ in that order, with a reversed occurrence contributing the negative coefficient. For example at $(u,v)=(2,1)$ the runs in vertex numbers $i+2j$ are $016,675,5432$. Their own signed sums have parities $(1,0,0)$, whereas closing the three tours gives $(1,1,0)$. If $W$ is even, $w/2$ is even, and the generator $2a$ equals $M(z/2)^{-1}d$ with inverse taken modulo $w/2$. The multiplier is odd. The count parities are therefore odd, odd, even and Theorem~\ref{th:runs} applies. If $W$ is odd all counts are odd and the same runs work. For even $v$, $\bar b=\bar c$ and $\bar a$ is a doubled involution. Even $u$ gives the doubled square prism. Odd $u$ gives the doubled M\"obius ladder with four rungs. The ladder criterion in Section~\ref{sec:collision} excludes both.
+\end{proof}
+
+\begin{corollary}[Failure at every cyclic direction]\label{cor:allroots}
+For every $w=2^k$, $k\ge3$, and odd $M\ge3$, take the preceding presentation with $4b=Md=2a$ and $c=5b$. Every direction quotient contains a loop or is a nondecomposable sextic multigraph. No partition into two generating pairs exists.
+\end{corollary}
+\begin{proof}
+Here $c=b+2a$, so $v=2$. Modulo $a$ one gets the repeated order-four direction with zero twist at odd period. Since $|b|=2w$ and $5$ is a unit modulo $2w$, roots $b,c$ each give a loop from the other. Modulo $d$ the graph is the doubled cube by Proposition~\ref{prop:negative}. The pair without $d$ lies in $H<A$. The presentations are simple by their normal forms. These conclusions describe all four projections, leaving the original octic question distinct.
+\end{proof}
+
+\begin{proposition}[Arbitrary matchings on a ring]\label{prop:amr}
+Two cyclic layers with arbitrary bijections on their interfaces need not admit a Hamilton decomposition, even in a simple quartic graph. The example has $30$ vertices. For rings of at least three layers of width at least three, every cut of four edges isolates a vertex on one side.
+\end{proposition}
+\begin{proof}
+Take $(u,j,t)$ with $u=0,1$, $j\in C_3$ and $0\le t<5$. Give each layer the $15$-cycle in lexicographic cyclic order of $(j,t)$. Between layers use the identity and the matching fixing $j$ and sending $t$ to $(0\ 2\ 4)(1\ 3)t$, a derangement. Each ten-vertex block $j$ has a cut of size four. In a decomposition each Hamilton cycle must use exactly two cut edges and induce a spanning path on the block. The internal bipartition bit is $u+t\bmod2$. A ten-vertex path has ends of opposite bits, but both rail terminals $t=0,4$ in one layer have the same bit. Thus the path changes layers at every block. On the contracted triangle the layers of successive connecting edges would alternate, impossibly. The monodromy has orbits of lengths two and three. A translation has equal orbit lengths. This is an obstruction to the arbitrary-matching ring assertion, in the setting of graph products with matching fibres as in the star product of Bermond, Delorme and Farhi~\cite{BDF}.
+
+For a set $X$ in a ring with $N$ layers of width $w$, let $n_i=|X\cap F_i|$ and let $p$ count partial layers. Its cut has size at least $2p+\sum_i|n_{i+1}-n_i|$. If every layer is partial this is at least $2N$. An empty and a full layer give at least $2w$. If there is an empty layer and all occupied layers are partial, the bound is $2p+2\max n_i$, at most four only for a singleton. Complementation covers the other cases.
+\end{proof}
+
+\begin{proposition}[Balanced splits at higher valency]
+For every $k\ge4$ there are simple connected $2k$-regular circulants for which no partition with at least two directions on either side gives two generating parts or a proper fibre with a loopless complementary quotient. In particular this holds for the $4+(2k-4)$ split.
+\end{proposition}
+\begin{proof}
+Take $C_{mp}$, $m\ge2$, $p>2(k-1)$ prime, with jumps $1,m,2m,\ldots,(k-1)m$. All jumps other than one generate the same proper subgroup $B=\cyc m$ of order $p$. The part with jump one generates $A$ and contains at least one further jump from $B$. The other part generates $B$, in whose quotient that further jump gives a loop. Both $m$ and $p$ can grow.
+\end{proof}
+
+\paragraph{Open cases.}
+Theorems~\ref{mainA}--\ref{mainD} leave only involution-free even-order presentations with at least one even direction index and no generating jump, outside the stated subgroup and rotation constructions. Four obstacles describe the extent of this boundary.
+\begin{enumerate}
+\item All four cyclic directions can fail simultaneously as in Corollary~\ref{cor:allroots}. The obstruction has unbounded order.
+\item With all outdegrees positive the thirteen reaching quotients retain unbounded lift parameters. Two binary patterns survive the mutual-pair tests. A two-source example beyond the rectangular proof is $C_8\oplus C_{p^2}\oplus C_p$ with $c,d$ as above and $a=(2,1,0), b=(2,1,1)$. In $A/B$ the projected source subgroups have order $p^2$ and intersect in order $p$. The axes are generated by $(1,0)$ and $(1,1)$ in $C_{p^2}\oplus C_p$. Upstairs $\cyc a$ and $\cyc b$ each have order $4p^2$ and contain the same $2B$ of order four. Their intersection therefore has order $4p$, and their joint subgroup meets $B$ in $2B$. The separate-voltage and rectangular criteria both fail. These families may contain individually decomposable graphs.
+\item At base sizes $3\le N\le198$, even widths can be unbounded outside the positive count and marking criteria. The twenty negative marking records in Proposition~\ref{prop:small} rule out one uniform approach. The order-ten base is fully covered.
+\item Even widths $10,12,\ldots,26$ have further cases outside the count-specific bounds. At each fixed width Theorem~\ref{th:compact} gives a finite sufficient test at $N\ge13$. Its verified unconditional catalogues here are those for $4,6,8$.
+\end{enumerate}
+
+\section{Finite verification}\label{sec:verify}
+The companion repository contains the certificate data and Python standard-library checkers. The README gives the direct replay for Python~3.9 and later and a Python~3.8 invocation supplying variadic gcd and lcm.
+\begin{center}\small
+\href{https://github.com/zxcipo753/alspach-conjecture-eight-regular-abelian-cayley-graphs}{\nolinkurl{github.com/zxcipo753/alspach-conjecture-eight-regular-abelian-cayley-graphs}}
+\end{center}
+For an edge-colour certificate the checker reconstructs the labelled edge list and verifies degree two and one spanning circuit in each colour. A transverse certificate must in addition have the specified incoming and outgoing stubs on each monochromatic component in every required layer. For a vertex-tour certificate the checker compares the whole edge-multiplicity vector, and a marked-run certificate also requires consecutiveness in the indicated tour and full vertex coverage by the concatenation. Compact even-width records encode the residual two-colouring together with the cap choice. Since these checks take edge multiplicity into account they apply unchanged to doubly used endpoint pairs.
+
+The primary file catalogues comprise $88+24+98+76+225+4{,}113+203+2{,}725=7{,}552$ positive records. For the binary catalogues \nolinkurl{verify_certificates.py} regenerates the canonical relation-code orbits and compares keys for exact set equality with \nolinkurl{data/seeds_manifest.json}. At $e=8$ there are $15+14+6=35$ orbits at ranks $5,6,7$. Testing even-sized column partitions for complementary spans checks every product flag, giving $1+6+4=11$ products. At $e=6$ it regenerates all ten six-column classes, takes the nonzero twist orbits under their column stabilizers, and requires all $49$ orbits at both periods $2,3$. The split table in \nolinkurl{verify_auxiliary_certificates.py} is checked against the same regenerated classes at each rank. At $e=4$ the exceptional orbit comparison includes $45$ odd-period and $31$ even-period markings, with even-period twist offsets identified under addition of $v=2a$. In each catalogue a duplicate canonical key fails the check.
+
+For the small markings \nolinkurl{verify_even_and_stacks.py} requires distinct keys within each list, disjointness of the $39$ positive and $20$ negative keys, and equality of their union with all $59$ generated keys at orders $9$--$12$. The zero stored for $K_{6,6}$ records the specialized spanning-path symmetry test in Proposition~\ref{prop:small}. The standalone \texttt{--check-bases} option of \nolinkurl{verify_odd_and_bundles.py} gives a nonzero exit status if any requested base remains outstanding.
+
+The $32$ small odd bases, $246$ small unit-stack constructions, $57$ seam-step fibres and $34{,}284$ compact even-width records are additional checks. Finite searches also establish the stated negative markings and local omission words. The passage to arbitrary orders, the subgroup implications, the width and period insertions, and the large-width inequalities are proved in the text. Replays of physical decompositions at selected larger parameters illustrate these constructions. The README describes the data formats and both replay modes.
+
+\paragraph{Author contributions and use of AI.}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{Alspach81}
+B.~Alspach,
+Research Problem~3,
+\doi{10.1016/S0012-365X(81)80029-5}{\emph{Discrete Math.}} \textbf{36} (1981), no.~3, 333.
+
+\bibitem{Alspach84}
+B.~Alspach,
+Research Problem~59,
+\doi{10.1016/0012-365X(84)90041-4}{\emph{Discrete Math.}} \textbf{50} (1984), 115.
+
+\bibitem{ABS90}
+B.~Alspach, J.-C.~Bermond, and D.~Sotteau,
+Decomposition into cycles~I: Hamilton decompositions,
+in \emph{Cycles and Rays}, NATO ASI Ser.~C \textbf{301}, Kluwer, 1990,
+\doi{10.1007/978-94-009-0517-7_2}{pp.~9--18}.
+
+\bibitem{ABD12}
+B.~Alspach, D.~Bryant, and D.~Dyer,
+Paley graphs have Hamilton decompositions,
+\doi{10.1016/j.disc.2011.06.003}{\emph{Discrete Math.}} \textbf{312} (2012), no.~1, 113--118.
+
+\bibitem{ABK14}
+B.~Alspach, D.~Bryant, and D.~L.~Kreher,
+Vertex-transitive graphs of prime-squared order are Hamilton-decomposable,
+\doi{10.1002/jcd.21381}{\emph{J. Combin. Des.}} \textbf{22} (2014), no.~1, 12--25.
+
+\bibitem{ACK13}
+B.~Alspach, C.~Caliskan, and D.~L.~Kreher,
+Orthogonal projection and liftings of Hamilton-decomposable Cayley graphs on abelian groups,
+\doi{10.1016/j.disc.2013.03.005}{\emph{Discrete Math.}} \textbf{313} (2013), no.~13, 1475--1489.
+
+\bibitem{ADK}
+B.~Alspach, D.~Dyer, and D.~L.~Kreher,
+On isomorphic factorizations of circulant graphs,
+\doi{10.1002/jcd.20080}{\emph{J. Combin. Des.}} \textbf{14} (2006), no.~5, 406--414.
+
+\bibitem{AS82}
+J.~Aubert and B.~Schneider,
+D\'ecomposition de la somme cart\'esienne d'un cycle et de l'union de deux cycles hamiltoniens en cycles hamiltoniens,
+\doi{10.1016/0012-365X(82)90163-7}{\emph{Discrete Math.}} \textbf{38} (1982), no.~1, 7--16.
+
+\bibitem{Bermond78}
+J.-C.~Bermond,
+Hamiltonian decompositions of graphs, directed graphs and hypergraphs,
+\doi{10.1016/S0167-5060(08)70494-1}{\emph{Ann. Discrete Math.}} \textbf{3} (1978), 21--28.
+
+\bibitem{BDF}
+J.-C.~Bermond, C.~Delorme, and G.~Farhi,
+Large graphs with given degree and diameter---Part~I,
+\doi{10.1109/TC.1984.1676504}{\emph{IEEE Trans. Comput.}} \textbf{C-33} (1984), no.~9, 857--860.
+
+\bibitem{BFM89}
+J.-C.~Bermond, O.~Favaron, and M.~Mah\'eo,
+Hamiltonian decomposition of Cayley graphs of degree~$4$,
+\doi{10.1016/0095-8956(89)90040-3}{\emph{J. Combin. Theory Ser.~B}} \textbf{46} (1989), no.~2, 142--153.
+
+\bibitem{BD}
+D.~Bryant and M.~Dean,
+Vertex-transitive graphs that have no Hamilton decomposition,
+\doi{10.1016/j.jctb.2015.05.007}{\emph{J. Combin. Theory Ser.~B}} \textbf{114} (2015), 237--246.
+
+\bibitem{BHP14}
+D.~Bryant, D.~Horsley, and W.~Pettersson,
+Cycle decompositions~V: Complete graphs into cycles of arbitrary lengths,
+\doi{10.1112/plms/pdt051}{\emph{Proc. Lond. Math. Soc. (3)}} \textbf{108} (2014), no.~5, 1153--1192.
+
+\bibitem{Dean06}
+M.~Dean,
+On Hamilton cycle decomposition of $6$-regular circulant graphs,
+\doi{10.1007/s00373-006-0657-0}{\emph{Graphs Combin.}} \textbf{22} (2006), no.~3, 331--340.
+
+\bibitem{Dean07}
+M.~Dean,
+Hamilton cycle decomposition of $6$-regular circulants of odd order,
+\doi{10.1002/jcd.20118}{\emph{J. Combin. Des.}} \textbf{15} (2007), no.~2, 91--97.
+
+\bibitem{Edmonds}
+J.~Edmonds,
+Minimum partition of a matroid into independent subsets,
+\doi{10.6028/jres.069B.004}{\emph{J. Res. Nat. Bur. Standards Sect.~B}} \textbf{69B} (1965), no.~1--2, 67--72.
+
+\bibitem{FLL96}
+C.~Fan, D.~R.~Lick, and J.~Liu,
+Pseudo-cartesian product and Hamiltonian decompositions of Cayley graphs on abelian groups,
+\doi{10.1016/0012-365X(95)00035-U}{\emph{Discrete Math.}} \textbf{158} (1996), no.~1--3, 49--62.
+
+\bibitem{Kotzig}
+A.~Kotzig,
+Every Cartesian product of two circuits is decomposable into two Hamiltonian circuits,
+Rapport~233, Centre de Recherches Math\'ematiques, Montr\'eal, 1973.
+
+\bibitem{KW}
+D.~L.~Kreher and E.~E.~Westlund,
+$n$-isofactorizations of $8$-regular circulant graphs,
+\href{https://pages.mtu.edu/~kreher/ABOUTME/VITA/KreherVita.html}{\emph{J. Combin. Math. Combin. Comput.}} \textbf{72} (2010), 197--209.
+
+\bibitem{LWS}
+H.~Li, J.~Wang, and L.~Sun,
+Hamiltonian decomposition of Cayley graphs of orders $p^2$ and $pq$,
+\doi{10.1007/BF02670967}{\emph{Acta Math. Appl. Sin. Engl. Ser.}} \textbf{16} (2000), no.~1, 78--86.
+
+\bibitem{Liu94}
+J.~Liu,
+Hamiltonian decompositions of Cayley graphs on Abelian groups,
+\doi{10.1016/0012-365X(94)90381-6}{\emph{Discrete Math.}} \textbf{131} (1994), no.~1--3, 163--171.
+
+\bibitem{Liu96}
+J.~Liu,
+Hamiltonian decompositions of Cayley graphs on Abelian groups of odd order,
+\doi{10.1006/jctb.1996.0007}{\emph{J. Combin. Theory Ser.~B}} \textbf{66} (1996), no.~1, 75--86.
+
+\bibitem{Liu03}
+J.~Liu,
+Hamiltonian decompositions of Cayley graphs on abelian groups of even order,
+\doi{10.1016/S0095-8956(03)00033-9}{\emph{J. Combin. Theory Ser.~B}} \textbf{88} (2003), no.~2, 305--321.
+
+\bibitem{PW}
+Q.~Peng and P.~Wu,
+Hamilton decompositions of six-regular abelian Cayley graphs,
+Zenodo, 2026, \doi{10.5281/zenodo.25073871}{doi:10.5281/zenodo.25073871}.
+
+\bibitem{Stong91}
+R.~A.~Stong,
+Hamilton decompositions of Cartesian products of graphs,
+\doi{10.1016/0012-365X(91)90354-5}{\emph{Discrete Math.}} \textbf{90} (1991), no.~2, 169--190.
+
+\bibitem{Thomason}
+A.~G.~Thomason,
+Hamiltonian cycles and uniquely edge colourable graphs,
+\doi{10.1016/S0167-5060(08)70511-9}{\emph{Ann. Discrete Math.}} \textbf{3} (1978), 259--268.
+
+\bibitem{Westlund10}
+E.~E.~Westlund,
+\emph{Hamilton decompositions of $6$-regular abelian Cayley graphs},
+Ph.D. dissertation, Michigan Technological University, 2010,
+\doi{10.37099/mtu.dc.etds/206}{DOI:10.37099/mtu.dc.etds/206}.
+
+\bibitem{Westlund12}
+E.~E.~Westlund,
+Hamilton decompositions of certain $6$-regular Cayley graphs on Abelian groups with a cyclic subgroup of index two,
+\doi{10.1016/j.disc.2012.07.017}{\emph{Discrete Math.}} \textbf{312} (2012), no.~22, 3228--3235.
+
+\bibitem{Westlund14}
+E.~E.~Westlund,
+Hamilton decompositions of $6$-regular Cayley graphs on even Abelian groups with involution-free connection sets,
+\doi{10.1016/j.disc.2014.05.003}{\emph{Discrete Math.}} \textbf{331} (2014), 117--132.
+
+\bibitem{WLK09}
+E.~E.~Westlund, J.~Liu, and D.~L.~Kreher,
+$6$-regular Cayley graphs on abelian groups of odd order are Hamiltonian decomposable,
+\doi{10.1016/j.disc.2009.03.043}{\emph{Discrete Math.}} \textbf{309} (2009), no.~16, 5106--5110.
+
+\end{thebibliography}
+\end{document}
