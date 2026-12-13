@@ -4,7 +4,7 @@
       "id": "publication-preprint"
     },
     "title": "Hamilton decompositions of eight-regular abelian Cayley graphs",
-    "publication_date": "2026-12-12",
+    "publication_date": "2026-12-13",
     "creators": [
       {
         "person_or_org": {
@@ -36,8 +36,8 @@
       }
     ],
     "publisher": "Zenodo",
-    "version": "1.0.0",
-    "description": "<p>We study Alspach's 1984 conjecture (Research Problem 59) for connected simple eight-regular Cayley graphs Cay(A, S) on finite abelian groups A, proving that the edge set decomposes into four edge-disjoint Hamilton cycles across four broad, unconditional structural families and establishing sharp obstructions delimiting the remaining open regime.</p><p>First, we settle every involution-containing presentation (|S ∩ A[2]| ∈ {2, 4, 6, 8}) across all finite abelian groups, using binary relation-code classification and direct-sum product reductions for eight involutions, transverse mirror extension for six involutions, a translation-invariant Gray-code three-arm cut-and-cap reduction for four involutions, and a double cut-and-cap reduction, complete collision classification (including an explicit three-layer and Euclidean two-layer closure of the unbounded two-column doubled-cycle collision), and bounded-fibre reduction for two involutions. Second, independently of the even-order simple six-regular theorem, we settle every odd-order connected simple eight-regular abelian Cayley graph and every even-order graph with four ordinary directions of odd index, combining a width-independent rotation-bundle theorem, a three-run spanning-path lifting theorem, and complete marked base decompositions across all odd composite base orders below 77. Third, we decompose every eight-regular unit stack over C_h at arbitrary even or odd period m ≥ 2—via seven-position alternating matching paths for h ≤ 18, a two-factor seam-step theorem, clean-seam two-layer induction, and a geometric arc-parity and crossing-leaf existence proof for h ≥ 19—yielding Hamilton decompositions of every connected simple eight-regular circulant graph containing a generating jump at every order n ≥ 9. Fourth, for even-order involution-free presentations we establish unrestricted even-width rotation-bundle closures at widths 4, 6, 8 (N ≥ 13) and w ≥ 28 (N ≥ 199), mixed-parity spanning-run lifts, an index-two subgroup join theorem, closure of all two-mutual-pair circulants and ranks 1, 3, 4, classification of all 13 rooted quotient types with infinite prime-lift families, an exact odd-quotient voltage criterion, and rectangular doubled-involution re-rooting closing C_8 ⊕ C_p^2 for every odd prime p.</p><p>We also prove sharp negative and obstruction theorems: a 30-vertex simple two-layer quartic counterexample refuting the unrestricted arbitrary-matching ring conjecture, a counterexample family (h = 2k + 1 ≥ 19) to the universal two-edge-path interlacement rule for unit stacks, exhaustive nonexistence of width-independent three-odd-run markings for 20 small positive sextic quotients (including K_{6,6}), and an infinite family of order 4wM (w = 2^k ≥ 8, odd M ≥ 3) in which every cyclic root produces a loop or a non-decomposable sextic quotient. The remaining open regime consists strictly of even-order involution-free presentations with at least one even direction index and no generating jump outside the closed families above.</p>",
+    "version": "2.0.0",
+    "description": "<p>We resolve the valency-eight case of Alspach’s 1984 conjecture. For every finite abelian group A and every inverse-closed generating subset of eight nonzero elements, the edges of the simple Cayley graph partition into four Hamilton cycles. The result includes all choices of involutions and imposes no restriction on the order of the group or the indices of the directions.</p><p>At valency ten we obtain five Hamilton cycles when 3 does not divide the group order and all five ordinary directions generate cyclic subgroups of odd index. In particular this covers every connected simple ten-regular abelian Cayley graph of order coprime to six. On groups of order coprime to six the four-direction theorem also allows labelled repetitions. For every integer k ≥ 4, a generating list of k ordinary directions, with labelled repetitions allowed, decomposes into k Hamilton cycles whenever every prime divisor p of the group order satisfies p ≥ 9(k − 2) + 1.</p><p>Short initial runs join the lifted circuits of a quotient tour. Pairs of switches separated along the tour then connect the fibre cycles. When cyclic projections fail, quotienting by the intersection of four cyclic subgroups preserves the coset spaces that index the original circuits. Translations in this common kernel separate square trades. Acyclic dependencies between two-square trades and a second construction using three Hamilton tours of a whole layer allow the joins to extend to arbitrary kernel orders and layer periods.</p><p>Examples show that arbitrary matching rings can fail to decompose, that positive sextic quotients can lack prescribed spanning runs, and that every cyclic projection of a simple octic can fail simultaneously. Balanced partitions of directions can also fail at higher valencies. A six-edge cut in a labelled octic quotient explains an obstruction to induction at valency ten.</p>",
     "rights": [
       {
         "id": "cc-by-4.0"
@@ -57,10 +57,13 @@
         "subject": "Eight-regular graphs"
       },
       {
-        "subject": "Circulant graphs"
+        "subject": "Ten-regular graphs"
       },
       {
-        "subject": "Graph factorizations"
+        "subject": "Cayley multigraphs"
+      },
+      {
+        "subject": "Circulant graphs"
       }
     ],
     "languages": [
@@ -70,7 +73,7 @@
     ],
     "related_identifiers": [
       {
-        "identifier": "https://github.com/zxcipo753/alspach-conjecture-eight-regular-abelian-cayley-graphs/releases/tag/v1.0.0",
+        "identifier": "https://github.com/zxcipo753/alspach-conjecture-eight-regular-abelian-cayley-graphs/releases/tag/v2.0.0",
         "scheme": "url",
         "relation_type": {
           "id": "issupplementto"

@@ -1,7 +1,7 @@
 """Unified pure-stdlib, zero-assert, zero-float verification suite.
 
-Replays every finite certificate, analytic construction trace, and structural
-obstruction check accompanying:
+Replays every finite certificate, analytic construction trace, group census,
+and structural obstruction check accompanying:
   Qian Peng and Peiwei Wu,
   "Hamilton decompositions of eight-regular abelian Cayley graphs" (2026).
 
@@ -19,8 +19,10 @@ if ROOT not in sys.path:
 
 from verifiers import verify_auxiliary_certificates
 from verifiers import verify_certificates
+from verifiers import verify_closure
 from verifiers import verify_collision_and_e2
 from verifiers import verify_even_and_stacks
+from verifiers import verify_extensions
 from verifiers import verify_obstructions
 from verifiers import verify_odd_and_bundles
 
@@ -43,6 +45,12 @@ def main():
 
     print("\n=== 5. Unit Stacks, Even-Order Shapes & Compact Width-4/6/8 Catalogues (34,284 certs) ===")
     verify_even_and_stacks.main([])
+
+    print("\n=== 6. Two-Ring, Two-/Four-Sheet, Small Stack Checks & Complete Order<=64 Census ===")
+    verify_extensions.main(["--medium"])
+
+    print("\n=== 7. Full Eight-Regular Closure, Degree-10 Four-Order Lifts & Physical Seeds ===")
+    verify_closure.main()
 
     print("\nALL VERIFICATION SUITES PASSED (0 failures).")
 

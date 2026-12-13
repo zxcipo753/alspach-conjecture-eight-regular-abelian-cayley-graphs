@@ -1,28 +1,33 @@
 # Hamilton decompositions of eight-regular abelian Cayley graphs
 
-Qian Peng and Peiwei Wu · December 12, 2026  
+Qian Peng and Peiwei Wu · December 13, 2026
+
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Repository](https://github.com/zxcipo753/alspach-conjecture-eight-regular-abelian-cayley-graphs) · [Read the paper](alspach_eight_regular_abelian_cayley.pdf) · [LaTeX source](alspach_eight_regular_abelian_cayley.tex) · [Companion theorem at valency six](https://doi.org/10.5281/zenodo.25073871)
+[Repository](https://github.com/zxcipo753/alspach-conjecture-eight-regular-abelian-cayley-graphs) · [Read the paper](alspach_eight_regular_abelian_cayley.pdf) · [LaTeX source](alspach_eight_regular_abelian_cayley.tex) · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25099214) · [Companion theorem at valency six](https://doi.org/10.5281/zenodo.25073871)
 
-Alspach's Research Problem 59 asks whether every connected even-valent Cayley graph on a finite abelian group admits a Hamilton decomposition. This paper treats valency eight. Its main results give sufficient conditions for the edges to partition into four spanning cycles and identify precise obstructions to several quotient constructions.
+**Every connected simple eight-regular Cayley graph on a finite abelian group decomposes into four Hamilton cycles.** This resolves the valency-eight case of [Alspach’s 1984 Research Problem 59](https://doi.org/10.1016/0012-365X(84)90041-4). The proof is computer-assisted. The manuscript gives the reductions and the constructions for unbounded groups. The repository contains the finite certificates and the programs that check them.
 
 ## Results
 
-| Theorem | Scope |
-| --- | --- |
-| A | All connected simple presentations with 2, 4, 6 or 8 involutions in the connection set. |
-| B | All odd-order groups. At either parity of the group order the same conclusion holds when all four ordinary directions generate cyclic subgroups of odd index. |
-| C | All unit stacks, with any connected simple sextic circulant fibre and any period at least two. The seam adds a generator of the cyclic fibre group. This gives every connected simple eight-regular circulant of order at least nine having a generating jump. |
-| D | Rotation bundles with three independently ordered exterior Hamilton cycles at widths 4, 6 and 8 and base order at least 13, or at any even width at least 28 and base order at least 199. Further bounds depend on the component parities. Subgroup joins, the three possible positive-outdegree shapes and rectangular re-rooting give additional even-order families. |
+An ordinary direction is an inverse pair $\{\pm s\}$ with $2s\ne0$. Its index is $[A:\langle s\rangle]$. In a labelled list, repeated directions contribute separate edge copies.
 
-**Sextic dependencies.** Theorem B is independent of the companion preprint. For a singleton root the quotient has odd order. Distinct ordinary pairs give the published Westlund–Liu–Kreher theorem (2009), and §3 handles repeated pairs internally. At a comparable triple minimum the three inner generators give three natural tours of their common cyclic fibre. A unique singleton minimum of prime index gives two connected quartics by Bermond–Favaron–Mahéo (1989).
+| Result | Hypotheses | Conclusion |
+| --- | --- | --- |
+| Theorem A | A finite abelian group with an inverse-closed generating set of eight nonzero elements. Involutions are allowed. | Four Hamilton cycles partition the edges. |
+| Theorem B | A connected simple ten-regular graph on a finite abelian group of order prime to three, with five ordinary directions of odd index. This includes every connected simple ten-regular abelian Cayley graph of order coprime to six. | Five Hamilton cycles partition the edges. |
+| Four labelled directions | A generating list of four ordinary directions on a finite abelian group of order coprime to six. | Four Hamilton cycles, allowing labelled repetitions. |
+| Theorem C | A generating list of $k\ge4$ ordinary directions on a finite abelian group. Every prime divisor $p$ of its order satisfies $p\ge9(k-2)+1$. | A decomposition of the $2k$-regular multigraph into $k$ Hamilton cycles, allowing labelled repetitions. |
 
-Theorem A invokes Peng and Wu (2026) for a simple even-order sextic quotient in the distinct-pair branch at two involutions and for simple even-order sextic factors in ordinary Cartesian products. These include the square times a sextic in the nine coloop cases at eight involutions and the zero-seam products in §4. Stong then decomposes the product. The two other flagged binary products have two quartic factors. Theorem C uses Peng and Wu for a general simple even-order sextic circulant fibre and when deleting a generating jump leaves a connected simple even-order sextic (index one). An octic circulant with two generating jumps already splits into two connected quartics. [Companion preprint](https://doi.org/10.5281/zenodo.25073871) · [Odd-order sextic theorem](https://doi.org/10.1016/j.disc.2009.03.043) · [Quartic theorem](https://doi.org/10.1016/0095-8956(89)90040-3)
+The inputs for connected simple Cayley graphs are the quartic results of [Bermond, Favaron and Mahéo](https://doi.org/10.1016/0095-8956(89)90040-3), [Fan, Lick and Liu](https://doi.org/10.1016/0012-365X(95)00035-U) and [Alspach, Bryant and Dyer](https://doi.org/10.1016/j.disc.2011.06.003), the [odd-order sextic theorem](https://doi.org/10.1016/j.disc.2009.03.043), and [Peng and Wu’s archived sextic theorem](https://doi.org/10.5281/zenodo.25073871) at even order. [Stong’s product theorem](https://doi.org/10.1016/0012-365X(91)90354-5) applies to the specified simple Cartesian products. The odd-index octic argument is independent of the even-order sextic preprint.
 
-The open regime has even group order, four ordinary directions, at least one even direction index, and no generating jump. Section 10 describes the presentations left by the positive results. It includes an infinite family on which all four directional quotients fail, unbounded subgroup configurations, small bases with unbounded even fibre width, and intermediate even widths 10 through 26. The thirty-vertex counterexample concerns arbitrary matching rings. The twenty small negative marking tests rule out specified spanning runs in sextic graphs that themselves have Hamilton decompositions.
+## How the proof fits together
 
-The odd-index proof uses **32** marked bases of orders 9 and 15 and **2,725** further marked bases at the fifteen odd composite orders from 21 through 75. Each record lifts at every admissible fibre width by the three-run theorem. These catalogues complete the proof. The independent bounds of 15,552 on a direct enumeration of octic graphs and 5,049 for odd circulants give a second reduction.
+- Sections 2–8 treat labelled quotients, repeated pairs, involutions, unit stacks, odd direction indices and compact even widths.
+- Sections 9–12 repair disconnected quartic rings, join two or four sheets, establish large-base lifts and cover all group types through order 64.
+- Section 13 lifts a decomposable labelled sextic at index at least eight under the stated projection hypotheses. A short initial run joins the circuits of each exterior order. Pairs of switches separated along that order complete the joins.
+- Sections 14–17 handle the remaining octics. The intersection of four cyclic subgroups preserves the coset spaces indexing the circuits. The proof uses translations of square trades in this kernel, three tours of a whole layer, and a two-column construction.
+- Sections 18–21 prove the higher-valency results, explain obstructions to particular quotient and lifting tests, and distinguish exhaustive checks from sample traces. Unrestricted valency ten remains open here.
 
 ## Replay
 
@@ -36,7 +41,7 @@ python3 -O -W error -I -B verify_all.py
 On Python 3.8, the driver reaches calls to `math.gcd` with more than two arguments and to `math.lcm`. Python 3.9 introduced both interfaces. The following shell function supplies those integer operations before loading the same driver. Both commands passed on CPython 3.8.10.
 
 ```sh
-replay38() {
+replay_alspach_python38() {
     python3 "$@" -W error -I -B - <<'PYTHON'
 import math
 import runpy
@@ -52,8 +57,8 @@ math.lcm = lambda *xs: reduce(lcm2, xs, 1)
 runpy.run_path("verify_all.py", run_name="__main__")
 PYTHON
 }
-replay38
-replay38 -O
+replay_alspach_python38
+replay_alspach_python38 -O
 ```
 
 A successful replay exits with status 0 and ends with `ALL VERIFICATION SUITES PASSED (0 failures).` The second command enables interpreter optimization. The tests raise explicit exceptions on failed checks, and both invocations exercise the same criteria. The default replay uses the bundled witnesses and requires no network connection or external search solver.
@@ -64,18 +69,46 @@ To typeset the paper, run the following command with Tectonic installed. Tectoni
 tectonic alspach_eight_regular_abelian_cayley.tex
 ```
 
-## Primary certificate catalogue
+## Certificate files
 
-The first stage checks **7,552** positive certificate records. Some records specify graphs with marked layers or runs. Their counts include these markings and do not purport to count unlabelled graphs.
+The table covers every file in `data/`. Counts include markings. The primary suite checks 7,552 positive records. The manifest describes the required keys, and several later suites revisit the same records.
 
-| File under `data/` | Verified records | Content |
+| File | Records | What is checked |
 | --- | ---: | --- |
-| `certs_orders_9_16_88.json` | 88 | One four-tour decomposition per automorphism orbit, covering 7,034 labelled connection sets across all abelian group types of orders 9 through 16. |
-| `seeds_manifest.json` and `certs_e8_e6_e4exc.json` | 24 + 98 + 76 | Direct binary decompositions, six-involution transverse stacks, and exceptional four-involution transverse stacks. The manifest has 35 binary configurations in ranks 5–7. Eleven are Cartesian products covered in the paper. Ranks 4 and 8 are handled separately. |
-| `certs_e4_gray225.json` | 225 | Canonical ordinary four-involution residuals with Gray matching caps and the required transverse layers on the longer arms. |
-| `certs_e2_f4_4113.txt` | 4,113 | Double cut-and-cap residuals, with 2,706 adjacent-chord and 1,407 crossing-chord representatives. |
-| `certs_e2_bounded_203.json` | 203 | 134 three-arm residuals and 69 order-sixteen stacks. The four order-eight path-cover templates are checked separately. |
-| `witnesses_odd_bases_2725.jsonl` | 2,725 | One marked sextic quotient per normalized group-and-step key, omitting tripled generating cycles covered by aligned orders. |
+| `certs_orders_9_16_88.json` | 88 | Four tours per orbit, covering 7,034 labelled sets of orders 9–16. |
+| `seeds_manifest.json` | 35 + 98 + 76 | Binary orbits, twist representatives and product flags. |
+| `certs_e8_e6_e4exc.json` | 24 + 98 + 76 | Direct binary decompositions and transverse stacks with six or four involutions. Eleven other binary cases are products. |
+| `certs_e4_gray225.json` | 225 | Four-involution residuals with Gray matching caps. |
+| `certs_e2_f4_4113.txt` | 4,113 | Double cut-and-cap residuals, comprising 2,706 adjacent and 1,407 crossing representatives. |
+| `certs_e2_bounded_203.json` | 203 | 134 three-arm residuals and 69 order-sixteen stacks. |
+| `witnesses_odd_bases_2725.jsonl` | 2,725 | Marked sextic quotients at fifteen odd composite orders from 21 to 75. |
+| `orders.jsonl.gz` | 13,086 | Three quotient tours with 13,029 separated-pair schedules, 35 spanning-run records and 22 short-base tests. |
+| `schedules.jsonl` | 285 | 118 direct, 87 odd-period and 80 even-period markings, including kernel bounds and switch lists. |
+| `seeds.txt.gz` | 16,941 | 1,021 direct colourings, 12,235 odd-period and 3,685 even-period certificates. |
+| `ten.bin.gz` | 47,848 | Four quotient orders, checked through their closing edges, with a spanning tree and switch instructions. Includes 13 chained initial runs. |
+
+### Coverage of the finite reductions
+
+The group census checks 39,909 presentations. It covers all 106 abelian group types of orders 9–64, all elementary abelian 2-groups, and all groups $C_4\oplus C_2^r$ that can support a connected simple octic. Subgroup-lattice subtraction independently counts 2,302,977 generating connection sets in the directly enumerated part. The binary basis normalizations are counted separately.
+
+The three-entry quotient census at orders 6–76 enumerates 123 groups, 1,730 subgroups and 299,149 generating multisets. There are 1,401 reduced markings with a zero, 1,383 with an involutory image and no zero, 71 tripled pairs, 26 negative collisions and 13,086 other ordinary markings. The lift requests omit five ordinary markings below order eight and include five tripled pairs at orders 8–12.
+
+The common-kernel reduction starts from 277 direct candidates and 618 layer candidates. The checker regenerates the ordered list of surviving records before reading their schedules.
+
+| Family | Original circuits | Whole layers | Digons | Smaller kernels |
+| --- | ---: | ---: | ---: | ---: |
+| Direct | 112 | 5 | 1 | 456 |
+| Odd period | 43 | 44 | 0 | 12,235 |
+| Even period | 61 | 19 | 0 | 3,685 |
+| Total | 216 | 68 | 1 | 16,376 |
+
+The 565 additional order-66 graphs give the full 16,941 physical certificates. For a layer, the checker verifies a decomposition at period 3 or 4, the inner colouring and two matchings. It checks that their union consists of disjoint even paths and traces the insertion of two layers. The inverse port bijections in Section 17 prove that further pairs of layers preserve the exterior tour.
+
+At valency ten the four-order certificates cover the following composite quotient orders coprime to six. A quadruple consisting of a single repeated generating pair has a direct spanning-path construction.
+
+| Order | 25 | 35 | 49 | 55 | 65 | 77 | 85 | 91 | 95 | 115 | 119 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Records | 150 | 418 | 865 | 1,391 | 2,221 | 3,406 | 4,706 | 5,446 | 6,439 | 11,132 | 11,674 |
 
 ### Catalogue completeness
 
@@ -124,6 +157,14 @@ For the small-marking census, `verify_even_and_stacks.py` regenerates the 59 rel
 | `verify_odd_and_bundles.py` | Odd-order base requests and witnesses, order ceilings, rotation schedules, and even-period seam-step stacks. |
 | `verify_even_and_stacks.py` | Unit-stack matching tests, subgroup constructions, compact even-width records, and exhaustive decisions on the small spanning markings. |
 | `verify_collision_seeds.py` | Companion enumeration of the bounded-fibre requests. The master checker regenerates these requests before checking their colours. |
+| `verify_extensions.py` | Two-ring and sheet tests, small stacks, the full order census and its independent subgroup counts. The driver enables `--medium`. |
+| `verify_closure.py` | The three- and four-order catalogues, symbolic schedules, common-kernel extensions, physical certificates and remaining stack tests. |
+| `__init__.py` | Package initialization. |
 
-The mathematical arguments for passing to unbounded group orders, widths and periods are in the paper. Physical decompositions at selected parameters test instances of these constructions. The finite catalogues with exhaustive coverage are identified in the tables above.
+The driver runs seven suites. The second combines the obstruction and auxiliary modules. The fourth runs the odd-base checker both to generate the requests and to validate the supplied witnesses.
 
+### Scope of verification
+
+- The finite checks include 326 index-three nested presentations and 15,783 two- or four-sheet presentations. For stacks they include 733 disjoint-path and 24 alternating-path cases, 105 products, 964 intermediate counts, 211 unit cases at widths 16 and 25, seven at width seven and the mixed width-five port cover. The width-20 paths are displayed explicitly in Section 18.
+- `trace_bundle` exercises 195 three-order and 45 four-order lifts. `trace_schedule` constructs a split extension by $C_{29}$ for each of the 216 circuit schedules. Other examples include 4,620 rotation rings, 34,536 nested and 7,760 antipodal modifications, 1,377 cube lifts, 660 prism templates, 196 even-root bundles and 38 + 12 long stacks.
+- Seeded searches propose some of the finite witnesses. Only explicit checks of the resulting partitions establish those cases. The sign tests, the coverage arguments, the translation bounds for all cyclic extensions and the arbitrary-period insertions are proved in the manuscript. The programs do not provide a proof-assistant formalization.

@@ -1371,7 +1371,7 @@ def main(argv=None):
         "order/tuple pairs, maximum order",
         largest_order,
     )
-    print("Full e=0 closure remains open.")
+    print("Odd-order, seam-step, and large-width bundle checks complete.")
 
 
 if __name__ == "__main__":
