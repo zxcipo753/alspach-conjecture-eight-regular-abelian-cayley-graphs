@@ -15,7 +15,7 @@ An ordinary direction is an inverse pair $\{\pm s\}$ with $2s\ne0$. Its index is
 | Result | Hypotheses | Conclusion |
 | --- | --- | --- |
 | Theorem A | A finite abelian group with an inverse-closed generating set of eight nonzero elements. Involutions are allowed. | Four Hamilton cycles partition the edges. |
-| Theorem B | A connected simple ten-regular graph on a finite abelian group of order prime to three, with five ordinary directions of odd index. This includes every connected simple ten-regular abelian Cayley graph of order coprime to six. | Five Hamilton cycles partition the edges. |
+| Theorem B | A connected simple ten-regular Cayley graph on a finite abelian group of order prime to three, with five ordinary directions of odd index. This includes every connected simple ten-regular abelian Cayley graph of order coprime to six. | Five Hamilton cycles partition the edges. |
 | Four labelled directions | A generating list of four ordinary directions on a finite abelian group of order coprime to six. | Four Hamilton cycles, allowing labelled repetitions. |
 | Theorem C | A generating list of $k\ge4$ ordinary directions on a finite abelian group. Every prime divisor $p$ of its order satisfies $p\ge9(k-2)+1$. | A decomposition of the $2k$-regular multigraph into $k$ Hamilton cycles, allowing labelled repetitions. |
 

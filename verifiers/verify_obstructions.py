@@ -353,14 +353,13 @@ def verify_infinite_root_obstruction_family():
         # b and c coincide mod <a>
         _require(add(c, neg(b)) in sa, "c - b not in <a>")
 
-        # Verify root d gives index 8 and quotient with doubled cube (all 3 images involutory in A/<d> = C_2^3? Wait:
-        # 2a = Md in <d>, 2b = (2b), wait 4b = 2a in <d>, check quotient A/<d>!)
+        # A/<d> is C_2 ⊕ C_4 with the doubled four-rung prism marking.
+        # The images of b and c coincide and have order four. The image
+        # of a is an involution outside their subgroup, giving doubled rungs.
         sd = subgroup([d])
         _require(len(full) // len(sd) == 8, f"root d index != 8: {len(full) // len(sd)}")
-        # Check images of a, b, c mod <d>: 2a in <d> (involutory), and c - b = 2a in <d> (b == c mod <d> of order 4!)
         _require(add(a, a) in sd, "2a not in <d>")
         _require(add(c, neg(b)) in sd, "c - b not in <d>")
-        # Thus A/<d> is the doubled square prism (w=4, m=2? No: <b> mod <d> has order 4, <a> mod <d> is involution outside <b> mod <d> -> doubled square prism, negative by doubled cubic ladder!)
         _require(add(b, b) not in sd and add(add(b, b), add(b, b)) in sd, "b mod <d> does not have order 4")
         _require(a not in subgroup([d, b]), "a unexpectedly in <d, b>")
 
@@ -369,7 +368,7 @@ def main():
     verify_amrcc_30_counterexample()
     verify_quartic_quotient_obstructions()
     verify_infinite_root_obstruction_family()
-    print("Verified 30-vertex AMRCC counterexample, quartic quotient obstructions, and infinite cyclic-root obstruction family.")
+    print("Verified 30-vertex AMRCC counterexample, quartic quotient obstructions, and checked the root-obstruction relations in two examples.")
 
 
 if __name__ == "__main__":
