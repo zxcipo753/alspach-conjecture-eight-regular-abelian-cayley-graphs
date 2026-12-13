@@ -4,7 +4,9 @@ Qian Peng and Peiwei Wu · December 13, 2026
 
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Repository](https://github.com/zxcipo753/alspach-conjecture-eight-regular-abelian-cayley-graphs) · [Read the paper](alspach_eight_regular_abelian_cayley.pdf) · [LaTeX source](alspach_eight_regular_abelian_cayley.tex) · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25099214) · [Companion theorem at valency six](https://doi.org/10.5281/zenodo.25073871)
+[Repository](https://github.com/zxcipo753/alspach-conjecture-eight-regular-abelian-cayley-graphs) · [Read the paper](alspach_eight_regular_abelian_cayley.pdf) · [LaTeX source](alspach_eight_regular_abelian_cayley.tex) · [Lean 4 formalization](lean/) · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25099214) · [Companion theorem at valency six](https://doi.org/10.5281/zenodo.25073871)
+
+> **Quadruple-Kernel Lean 4 + Rust `nanoda_bin` Verified (`4/4` PASS):** Machine-checked core local-surgery lemmas, literature-only reductions, and modular top-level proof assemblies for the `Alspach8Reg` package in Lean 4.35.0 + Mathlib under [`lean/`](lean/) (`87` files, `12,782` lines, `0 sorry`, `0` custom axioms, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only, `13/13` audit targets including `3` native Mathlib `rfl` Spec-Gates and `verified_bundle`, independently verified across `lake --wfail build Alspach8Reg` (`7.66s`), `leanchecker --from-export` (`37.05s`), `leanchecker-paranoid --from-export` (`47.39s`), and Rust `nanoda_bin` checking `20,035` declarations in `7.45s` with `0` errors). The remaining geometric routing schedules, unbounded analytic reductions, and finite-catalogue discharges isolated in `Alspach8RegFiniteCerts`, `Grid.Remaining`, `RotationRouting`, `StackRouting`, `PoolRouting`, and `OcticReduction` remain proved in the manuscript and checked by the Python verification suite (`verify_all.py`).
 
 **Every connected simple eight-regular Cayley graph on a finite abelian group decomposes into four Hamilton cycles.** This resolves the valency-eight case of [Alspach’s 1984 Research Problem 59](https://doi.org/10.1016/0012-365X(84)90041-4). The proof is computer-assisted. The manuscript gives the reductions and the constructions for unbounded groups. The repository contains the finite certificates and the programs that check them.
 
@@ -28,6 +30,40 @@ The inputs for connected simple Cayley graphs are the quartic results of [Bermon
 - Section 13 lifts a decomposable labelled sextic at index at least eight under the stated projection hypotheses. A short initial run joins the circuits of each exterior order. Pairs of switches separated along that order complete the joins.
 - Sections 14–17 handle the remaining octics. The intersection of four cyclic subgroups preserves the coset spaces indexing the circuits. The proof uses translations of square trades in this kernel, three tours of a whole layer, and a two-column construction.
 - Sections 18–21 prove the higher-valency results, explain obstructions to particular quotient and lifting tests, and distinguish exhaustive checks from sample traces. Unrestricted valency ten remains open here.
+
+## Lean 4 formalization and quadruple-kernel verification
+
+The [`lean/`](lean/) directory contains the Lean 4.35.0 + Mathlib formalization package `Alspach8Reg` (`87` `.lean` files, `12,782` lines). Its scope distinguishes unconditionally / literature-only machine-checked theorems from explicitly isolated geometric routing and finite-catalogue interfaces:
+
+- **Unconditional & literature-only formalized theorems:**
+  - Unconditional core surgery and obstruction results: `Alspach8Reg.sign_test` (Lemma 2.1), `Alspach8Reg.three_strands` (Lemma 2.2), `Alspach8Reg.capping_and_insertion` (Lemma 2.3), and the order-four parity obstruction `Alspach8Reg.order_four_obstruction`.
+  - Literature-only structural theorems (depending only on the stated classical hypotheses `BFM89Hypothesis`, `WLK09Hypothesis`, `Stong91Hypothesis`): `Alspach8Reg.quartic_quotient_classification` (labelled quartic quotient classification), `Alspach8Reg.odd_collision_from_grids` (odd-order labelled collision quotient theorem), and `Alspach8Reg.eight_involutions_extremal_ranks` (ranks $4$ and $8$ with eight involutions).
+- **Modular top-level assemblies, native `rfl` Spec-Gates, and isolated interfaces:**
+  - Top-level assemblies: `Alspach8Reg.collision_quotient_theorem`, `Alspach8Reg.large_base_rotation_lift`, `Alspach8Reg.alspach_higher_even_valencies`, and `Alspach8Reg.alspach_eight_regular_from_inputs`, together with three native Mathlib `rfl` specification gates (`Alspach8Reg.Audit.spec_gate_alspach_eight_regular`, `Alspach8Reg.Audit.spec_gate_alspach_higher_even_valencies`, `Alspach8Reg.Audit.spec_gate_collision_quotient`) and their conjunction `Alspach8Reg.Audit.verified_bundle`.
+  - Explicitly isolated interfaces whose remaining geometric constructions, unbounded analytic reductions, and finite-catalogue certificates remain prose-proved in the manuscript and verified by `verify_all.py`: `Alspach8RegFiniteCerts` (bounded order/catalogue consequences), `Grid.Remaining` (short twisted grids of periods $2$--$5$ at widths $w\ge 6$), `RotationRouting`, `StackRouting`, `PoolRouting` (remaining geometric rotation-bundle and stack routing schedules), and `OcticReduction` (unbounded analytic reductions to the catalogues).
+
+All `13/13` audited targets passed four independent kernels with `0 sorry`, `0` custom axioms, `0 native_decide`, and standard axioms `[propext, Classical.choice, Quot.sound]` only:
+
+1. **Lean 4.35.0** (`cd lean && lake --wfail build Alspach8Reg`) — `0` errors, `0` warnings (`7.66s`, [`lean/axioms_report.txt`](lean/axioms_report.txt)).
+2. **`leanchecker --from-export`** — `PASS` in `37.05s` ([`lean/lean_audit_report.json`](lean/lean_audit_report.json)).
+3. **`leanchecker-paranoid --from-export`** — `PASS` in `47.39s` ([`lean/lean_audit_report.json`](lean/lean_audit_report.json)).
+4. **Rust `nanoda_bin`** — `PASS` in `7.45s` (`Checked 20035 declarations with no errors`, [`lean/nanoda_report.txt`](lean/nanoda_report.txt)).
+
+The compressed proof export archive `alspach_8reg_export.ndjson.gz` (`17,062,278` bytes; compressed SHA-256 `b40d7de7590a5012eafacfd8ae4f1ae395f4f5cd2354a0c2e320589869c74032`; uncompressed NDJSON SHA-256 `7a76c9f6a7beaf4901a5723d7e14634db8e87b4bbd29c2b39bfd5a0eddc06455`) is distributed as a release asset on GitHub and Zenodo.
+
+To run the static Lean source hygiene audit from the repository root:
+
+```sh
+python3 lean/check_lean.py --static-only
+```
+
+To replay the full Lean 4 build and quadruple-kernel audit (requires Lean 4.35.0, `leanexport`, `leanchecker`, `leanchecker-paranoid`, and Rust `nanoda_bin`):
+
+```sh
+cd lean
+lake --wfail build Alspach8Reg
+python3 check_lean.py --fresh
+```
 
 ## Replay
 
@@ -167,4 +203,4 @@ The driver runs seven suites. The second combines the obstruction and auxiliary 
 
 - The finite checks include 326 index-three nested presentations and 15,783 two- or four-sheet presentations. For stacks they include 733 disjoint-path and 24 alternating-path cases, 105 products, 964 intermediate counts, 211 unit cases at widths 16 and 25, seven at width seven and the mixed width-five port cover. The width-20 paths are displayed explicitly in Section 18.
 - `trace_bundle` exercises 195 three-order and 45 four-order lifts. `trace_schedule` constructs a split extension by $C_{29}$ for each of the 216 circuit schedules. Other examples include 4,620 rotation rings, 34,536 nested and 7,760 antipodal modifications, 1,377 cube lifts, 660 prism templates, 196 even-root bundles and 38 + 12 long stacks.
-- Seeded searches propose some of the finite witnesses. Only explicit checks of the resulting partitions establish those cases. The sign tests, the coverage arguments, the translation bounds for all cyclic extensions and the arbitrary-period insertions are proved in the manuscript. The programs do not provide a proof-assistant formalization.
+- Seeded searches propose some of the finite witnesses. Only explicit checks of the resulting partitions establish those cases. The sign and strand identities, literature-only quartic/odd-collision/extremal-rank reductions, and modular top-level proof assemblies are machine-checked in [`lean/`](lean/); the remaining geometric routing schedules, unbounded analytic reductions, and finite-catalogue discharges isolated in the Lean interfaces are proved in the manuscript and verified by `verify_all.py`.

@@ -36,7 +36,7 @@
       }
     ],
     "publisher": "Zenodo",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "description": "<p>We resolve the valency-eight case of Alspach’s 1984 conjecture. For every finite abelian group A and every inverse-closed generating subset of eight nonzero elements, the edges of the simple Cayley graph partition into four Hamilton cycles. The result includes all choices of involutions and imposes no restriction on the order of the group or the indices of the directions.</p><p>At valency ten we obtain five Hamilton cycles when 3 does not divide the group order and all five ordinary directions generate cyclic subgroups of odd index. In particular this covers every connected simple ten-regular abelian Cayley graph of order coprime to six. On groups of order coprime to six the four-direction theorem also allows labelled repetitions. For every integer k ≥ 4, a generating list of k ordinary directions, with labelled repetitions allowed, decomposes into k Hamilton cycles whenever every prime divisor p of the group order satisfies p ≥ 9(k − 2) + 1.</p><p>Short initial runs join the lifted circuits of a quotient tour. Pairs of switches separated along the tour then connect the fibre cycles. When cyclic projections fail, quotienting by the intersection of four cyclic subgroups preserves the coset spaces that index the original circuits. Translations in this common kernel separate square trades. Acyclic dependencies between two-square trades and a second construction using three Hamilton tours of a whole layer allow the joins to extend to arbitrary kernel orders and layer periods.</p><p>Examples show that arbitrary matching rings can fail to decompose, that positive sextic quotients can lack prescribed spanning runs, and that every cyclic projection of a simple octic can fail simultaneously. Balanced partitions of directions can also fail at higher valencies. A six-edge cut in a labelled octic quotient explains an obstruction to induction at valency ten.</p>",
     "rights": [
       {
@@ -73,7 +73,7 @@
     ],
     "related_identifiers": [
       {
-        "identifier": "https://github.com/zxcipo753/alspach-conjecture-eight-regular-abelian-cayley-graphs/releases/tag/v2.1.0",
+        "identifier": "https://github.com/zxcipo753/alspach-conjecture-eight-regular-abelian-cayley-graphs/releases/tag/v2.2.0",
         "scheme": "url",
         "relation_type": {
           "id": "issupplementto"

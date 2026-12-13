@@ -1,0 +1,16 @@
+Alspach8Reg Quadruple-Kernel & nanoda_bin Verification Report
+===========================================================
+Lean version: 4.35.0
+Export SHA-256: 7a76c9f6a7beaf4901a5723d7e14634db8e87b4bbd29c2b39bfd5a0eddc06455
+Exported targets: Alspach8Reg.Audit.spec_gate_alspach_eight_regular, Alspach8Reg.Audit.spec_gate_alspach_higher_even_valencies, Alspach8Reg.Audit.spec_gate_collision_quotient, Alspach8Reg.Audit.verified_bundle, Alspach8Reg.alspach_eight_regular_from_inputs, Alspach8Reg.alspach_higher_even_valencies, Alspach8Reg.capping_and_insertion, Alspach8Reg.collision_quotient_theorem, Alspach8Reg.eight_involutions_extremal_ranks, Alspach8Reg.large_base_rotation_lift, Alspach8Reg.quartic_quotient_classification, Alspach8Reg.sign_test, Alspach8Reg.three_strands
+Exported axioms: Classical.choice, Quot.sound, propext
+Total exported declarations: 20035
+leanchecker --from-export: PASS (37.05s)
+leanchecker-paranoid --from-export: PASS (47.39s)
+nanoda_bin: PASS (7.45s) — axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 20035 declarations with no errors

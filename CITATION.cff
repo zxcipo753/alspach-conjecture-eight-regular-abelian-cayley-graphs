@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "Please cite this preprint when using these results or verification programs."
+message: "Please cite this preprint when using these results, the Lean 4 formalization, or verification programs."
 title: "Hamilton decompositions of eight-regular abelian Cayley graphs"
-version: "2.1.0"
+version: "2.2.0"
 date-released: 2026-12-13
 authors: &authors
   - family-names: Peng
@@ -16,11 +16,11 @@ contact:
     given-names: Qian
     email: qianpeng@student.unimelb.edu.au
 repository-code: "https://github.com/zxcipo753/alspach-conjecture-eight-regular-abelian-cayley-graphs"
-doi: "10.5281/zenodo.25145177"
+doi: "10.5281/zenodo.25152780"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25145177"
-    description: "Zenodo version 2.1.0 archive"
+    value: "10.5281/zenodo.25152780"
+    description: "Zenodo version 2.2.0 archive"
   - type: doi
     value: "10.5281/zenodo.25099214"
     description: "Zenodo concept DOI (resolves to latest version)"
@@ -32,5 +32,5 @@ preferred-citation:
   title: "Hamilton decompositions of eight-regular abelian Cayley graphs"
   authors: *authors
   year: 2026
-  version: "2.1.0"
-  doi: "10.5281/zenodo.25145177"
+  version: "2.2.0"
+  doi: "10.5281/zenodo.25152780"

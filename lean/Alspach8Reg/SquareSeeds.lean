@@ -1,0 +1,135 @@
+module
+
+public import Alspach8Reg.GridTables
+
+@[expose] public section
+
+namespace Alspach8Reg.Grid
+
+-- Incoming 0012 and omissions 0112, 2101.
+def seed_4_2_2_table : Table where
+  vertices := 40706050302010003070602040501000605040701020300
+  positions := 60504070302010006050203070401000407060501020300
+  edges := 161514132110090811190618201217002205040723010203
+  slots := 30719111412092322212010151817160413060500010208
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 800000 in
+theorem seed_4_2_2 :
+    Solved 2 4 2 (by omega) (by omega) :=
+  Table.correct (by omega : 2 ≤ 2) (by omega : 3 ≤ 4) seed_4_2_2_table
+    (rotate (by omega : 0 < 4) 2) (by rfl)
+
+-- Incoming 0011 and omissions 0012, 0012.
+def seed_4_2_reflect_table : Table where
+  vertices := 40506070302010003060504070201000501040706020300
+  positions := 40506070302010003060504070201000403070501020600
+  edges := 161213141910090811220504152301002117200706180203
+  slots := 101407051902062311202122151817160403131200010908
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 800000 in
+theorem seed_4_2_reflect :
+    HasEdgeIdKHamiltonDecomp (graph (by omega : 2 ≤ 2) (by omega : 3 ≤ 4) (![1,0,3,2] : Fin 4 → Fin 4)) 3 :=
+  Table.correct (by omega : 2 ≤ 2) (by omega : 3 ≤ 4) seed_4_2_reflect_table
+    (![1,0,3,2] : Fin 4 → Fin 4) (by rfl)
+
+-- Incoming 0012 and omissions 0012, 1012, 0121.
+def seed_4_3_reflect_table : Table where
+  vertices := 40506071108091003020100030704080905061011020100091011080105040706020300
+  positions := 70405060809101103020100030407081005060911020100091011080403060501020700
+  edges := 241617183123202134141312152719280829053022350100330910113225040706260203
+  slots := 142711073116182022020635301528292132333423262524080910190403170500011312
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 800000 in
+theorem seed_4_3_reflect :
+    HasEdgeIdKHamiltonDecomp (graph (by omega : 2 ≤ 3) (by omega : 3 ≤ 4) (![1,0,3,2] : Fin 4 → Fin 4)) 3 :=
+  Table.correct (by omega : 2 ≤ 3) (by omega : 3 ≤ 4) seed_4_3_reflect_table
+    (![1,0,3,2] : Fin 4 → Fin 4) (by rfl)
+
+-- Incoming 0012 and omissions 0012, 1012, 1102, 0102.
+def seed_4_4_0_table : Table where
+  vertices := 40506071110090812131415030201000307040811100605091312151402010012151108091014130105040706020300
+  positions := 40506071110090812131415030201000403060511100712140908131502010014090815131011120403060501020700
+  edges := 322021223926252440282930471817161935233627103805374112311446010044154311080942134533040706340203
+  slots := 351807151309223943252328300206472036373827424140294445463134333214190821122610110403240500011716
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 800000 in
+theorem seed_4_4_0 :
+    Solved 4 4 0 (by omega) (by omega) :=
+  Table.correct (by omega : 2 ≤ 4) (by omega : 3 ≤ 4) seed_4_4_0_table
+    (rotate (by omega : 0 < 4) 0) (by rfl)
+
+-- Incoming 0012 and omissions 0012, 0012, 0112, 2101.
+def seed_4_4_2_table : Table where
+  vertices := 40506071110090812151413030201000307040506101415110809131202010014131215010509101108040706020300
+  positions := 60504071110090812131415030201000809040307100506141112131502010012151413070809060403100501021100
+  edges := 322021223926252440313029451817161935230405384214432708412844010046131215473337091011360706340203
+  slots := 111535182325203943260905300210473837361922424140294445463134333212241413060708210403272800011716
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 800000 in
+theorem seed_4_4_2 :
+    Solved 4 4 2 (by omega) (by omega) :=
+  Table.correct (by omega : 2 ≤ 4) (by omega : 3 ≤ 4) seed_4_4_2_table
+    (rotate (by omega : 0 < 4) 2) (by rfl)
+
+-- Incoming 0000 and omissions 0102, 0102.
+def seed_4_2_1_table : Table where
+  vertices := 40506070302010003020607040501000704010205060300
+  positions := 40506070302010004050203070601000702030601040500
+  edges := 161213141910090811021806150417002307200121052203
+  slots := 70103051913092311202122151817160612021000140408
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 800000 in
+theorem seed_4_2_1 :
+    Solved 2 4 1 (by omega) (by omega) :=
+  Table.correct (by omega : 2 ≤ 2) (by omega : 3 ≤ 4) seed_4_2_1_table
+    (rotate (by omega : 0 < 4) 1) (by rfl)
+
+-- Incoming 0012 and omissions 0012, 0012, 0120.
+def seed_4_3_1_table : Table where
+  vertices := 40506071108091003020100030704050610110809020100111009050108040706020300
+  positions := 70405060809101103020100050603041007080911020100111009060403080501020700
+  edges := 241617183123202134141312152719040530221108330100351009292532280706260203
+  slots := 112714063118080522020735301728292132333423262524161009150403192000011312
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 800000 in
+theorem seed_4_3_1 :
+    Solved 3 4 1 (by omega) (by omega) :=
+  Table.correct (by omega : 2 ≤ 3) (by omega : 3 ≤ 4) seed_4_3_1_table
+    (rotate (by omega : 0 < 4) 1) (by rfl)
+
+-- Incoming 0000 and omissions 0102, 0102.
+def seed_4_2_3_table : Table where
+  vertices := 40506070302010003020607040501000506010207040300
+  positions := 40506070302010004050203070601000306070201040500
+  edges := 161213141910090811021806150417002105220123072003
+  slots := 30507011913092311202122151817160212061000140408
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 800000 in
+theorem seed_4_2_3 :
+    Solved 2 4 3 (by omega) (by omega) :=
+  Table.correct (by omega : 2 ≤ 2) (by omega : 3 ≤ 4) seed_4_2_3_table
+    (rotate (by omega : 0 < 4) 3) (by rfl)
+
+-- Incoming 0012 and omissions 0012, 0012, 0012.
+def seed_4_3_3_table : Table where
+  vertices := 40506071110090803020100030704050610090811020100090501101108040706020300
+  positions := 70605040809101103020100030605041007080911020100070811060403100501020900
+  edges := 241617183122212032141312152719040530090823350100332925341011280706260203
+  slots := 140811273118100522020935153029282132333423262524060717160403192000011312
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 800000 in
+theorem seed_4_3_3 :
+    Solved 3 4 3 (by omega) (by omega) :=
+  Table.correct (by omega : 2 ≤ 3) (by omega : 3 ≤ 4) seed_4_3_3_table
+    (rotate (by omega : 0 < 4) 3) (by rfl)
+
+end Alspach8Reg.Grid

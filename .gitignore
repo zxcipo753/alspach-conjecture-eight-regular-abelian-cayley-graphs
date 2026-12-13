@@ -7,3 +7,5 @@ __pycache__/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+lean/.lake/
+blind_referee_*.md
